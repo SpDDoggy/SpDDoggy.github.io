@@ -2243,3 +2243,12 @@ html[data-theme="dark"] .release-section li {
     scroll-behavior: auto;
   }
 }
+
+/* Keep the overview breakpoints after its base grid rules. */
+@media(max-width:900px) {
+ .core-format-row,.core-capability-grid { grid-template-columns:minmax(0,1fr); }
+ .core-format-row article + article,.core-capability-grid article + article { border-top:1px solid #d4dfec; border-left:0; }
+ .core-capability-grid article { min-height:0; }
+ .core-workflow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:680px) { .core-workflow { grid-template-columns:minmax(0,1fr); } }

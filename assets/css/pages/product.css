@@ -122,3 +122,10 @@ html[data-theme="dark"] .product-actions a {
     animation: none;
   }
 }
+
+.dv-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 56px; margin-top:80px; scroll-margin-top:40px; }
+.dv-tools article { padding-top:22px; border-top:1px solid rgb(117 143 179 / 30%); }
+.dv-tools article > span { color:var(--blue); font:600 11px/1.4 Consolas,monospace; letter-spacing:.08em; }
+.dv-tools h2 { margin:16px 0; font-size:24px; }
+.dv-tools ul { display:grid; gap:8px; margin:0; padding:0; list-style:none; color:var(--text); font-size:14px; line-height:1.7; }
+@media(max-width:680px) { .dv-tools { grid-template-columns:1fr; gap:30px; margin-top:54px; } }

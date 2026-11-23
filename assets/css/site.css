@@ -3,3 +3,9 @@
 @import url("./components/site-header.css?v=20260730-1");
 @import url("./pages/home.css?v=20260730-2");
 @import url("./components/tool-wheel.css?v=20260729-1");
+
+.portfolio-nav { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding-block:14px; position:relative; z-index:2; }
+.portfolio-nav a { padding:9px 14px; border-radius:8px; font-size:12px; font-weight:700; color:var(--text); }
+.portfolio-nav a[aria-current="page"] { background:rgb(23 104 242 / 10%); color:var(--blue); }
+.portfolio-nav a:hover,.portfolio-nav a:focus-visible { color:var(--blue); outline-offset:3px; }
+.product-overview-link { display:inline-block; margin-top:24px; color:var(--blue); }
