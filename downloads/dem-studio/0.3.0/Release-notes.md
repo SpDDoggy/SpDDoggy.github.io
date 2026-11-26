@@ -93,8 +93,3 @@
 
 - 模型采用本地 Z 向上场景坐标，曲面通过三角网格近似，包含侧壁且不封底。
 - 细化后最多支持 1600 万个采样点，OBJ 单张纹理最大 4096 像素。
-
-## 使用技巧
-
-- [反弹次数与出图速度（ZIP）](https://github.com/SpDDoggy/DEMStudio/releases/download/v0.3.0/DEMStudio-0.3.0-bounce-guide.zip)
-- [采样数、地形与光照（ZIP）](https://github.com/SpDDoggy/DEMStudio/releases/download/v0.3.0/DEMStudio-0.3.0-sampling-terrain-light-guide.zip)
