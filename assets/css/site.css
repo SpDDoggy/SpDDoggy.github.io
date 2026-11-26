@@ -4,10 +4,4 @@
 @import url("./pages/home.css?v=20260730-2");
 @import url("./components/tool-wheel.css?v=20260729-1");
 
-.portfolio-nav { display:flex; align-items:center; gap:32px; min-height:62px; border-bottom:1px solid var(--line); position:relative; z-index:2; }
-.portfolio-nav a { position:relative; display:flex; align-items:center; align-self:stretch; padding:18px 0; font-size:13px; font-weight:600; color:var(--muted); transition:color .18s ease; }
-.portfolio-nav a[aria-current="page"] { color:var(--ink); }
-.portfolio-nav a[aria-current="page"]::after { content:""; position:absolute; height:2px; inset:auto 0 -1px; background:var(--blue); }
-.portfolio-nav a:hover,.portfolio-nav a:focus-visible { color:var(--blue); outline-offset:5px; }
-@media(max-width:680px) { .portfolio-nav { gap:26px; min-height:56px; } .portfolio-nav a { font-size:12px; padding:17px 0; } }
 .product-overview-link { display:inline-block; margin-top:24px; color:var(--blue); }
