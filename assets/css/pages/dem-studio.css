@@ -314,6 +314,21 @@ html[data-theme="dark"] .dem-download-summary strong { color: #edf3fb; }
   object-position: center;
 }
 
+.dem-workspace-preview.dem-cover-preview {
+  transform: none;
+  animation: none;
+}
+
+.dem-workspace-preview.dem-cover-preview > a {
+  display: block;
+}
+
+.dem-workspace-preview.dem-cover-preview img {
+  height: auto;
+  aspect-ratio: 1020 / 570;
+  object-fit: contain;
+}
+
 .dem-workspace-preview figcaption {
   padding: 11px 14px;
   letter-spacing: 0;
