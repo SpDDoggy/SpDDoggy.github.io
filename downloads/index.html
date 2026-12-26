@@ -11,7 +11,7 @@
   <script src="../assets/js/components/theme-boot.js?v=20260729-5"></script>
   <link rel="icon" href="../assets/images/brand/favicon.svg?v=20260728-5" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css?v=20261123-1">
-  <link rel="stylesheet" href="../assets/css/pages/downloads.css?v=20261113-1">
+  <link rel="stylesheet" href="../assets/css/pages/downloads.css?v=20261227-1">
 </head>
 <body class="download-page">
   <header class="site-header">
@@ -39,16 +39,10 @@
           <span>01</span>
           <b>GeoPreviewer</b>
         </button>
-        <button class="product-tab" id="tab-dvstudio" type="button" role="tab"
-                aria-selected="false" aria-controls="panel-dvstudio" tabindex="-1"
-                data-product-tab="dvstudio">
-          <span>02</span>
-          <b>DvStudio</b>
-        </button>
         <button class="product-tab" id="tab-dem-studio" type="button" role="tab"
                 aria-selected="false" aria-controls="panel-dem-studio" tabindex="-1"
                 data-product-tab="dem-studio">
-          <span>03</span>
+          <span>02</span>
           <b>DEMStudio</b>
         </button>
       </div>
@@ -58,7 +52,8 @@
                  aria-labelledby="tab-gdb" data-product-panel="gdb">
           <aside class="version-rail version-rail-list-only">
             <div class="version-list" aria-label="GeoPreviewer 版本" data-aria-en="GeoPreviewer versions">
-              <button class="version-option is-active" type="button" aria-pressed="true" data-version-target="gdb-v4-3-0"><time datetime="2026-11-10">2026.11.10</time><span class="version-separator" aria-hidden="true">-</span><b>4.3.0</b></button>
+              <button class="version-option is-active" type="button" aria-pressed="true" data-version-target="gdb-v5-0-3"><time datetime="2026-12-26">2026.12.26</time><span class="version-separator" aria-hidden="true">-</span><b>5.0.3</b></button>
+              <button class="version-option" type="button" aria-pressed="false" data-version-target="gdb-v4-3-0"><time datetime="2026-11-10">2026.11.10</time><span class="version-separator" aria-hidden="false">-</span><b>4.3.0</b></button>
 <button class="version-option" type="button" aria-pressed="false" data-version-target="gdb-v4-2-1"><time datetime="2026-10-20">2026.10.20</time><span class="version-separator" aria-hidden="true">-</span><b>4.2.1</b></button>
 <button class="version-option" type="button" aria-pressed="false" data-version-target="gdb-v4-2-0"><time datetime="2026-10-14">2026.10.14</time><span class="version-separator" aria-hidden="true">-</span><b>4.2.0</b></button>
 <button class="version-option" type="button" aria-pressed="false" data-version-target="gdb-v4-1-1"><time datetime="2026-09-29">2026.09.29</time><span class="version-separator" aria-hidden="true">-</span><b>4.1.1</b></button>
@@ -86,7 +81,32 @@
           </aside>
 
           <div class="release-stage">
-<article class="release-view is-active" data-version-panel="gdb-v4-3-0">
+<article class="release-view is-active" data-version-panel="gdb-v5-0-3">
+              <div class="release-watermark" aria-hidden="true">5.0.3</div>
+              <p data-copy-en="Available release">可下载版本</p>
+              <h2>GeoPreviewer</h2>
+              <div class="release-meta">
+                <strong>5.0.3</strong>
+                <span>Windows x64</span>
+                <span data-copy-en="Build 20261226090653">构建 20261226090653</span>
+                <span class="release-formats">GIS / CAD / MXD / LYR / LYRX</span>
+                <time datetime="2026-12-26" data-copy-en="Released 2026-12-26">2026.12.26 发布</time>
+              </div>
+              <div class="release-downloads">
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v5.0.3-stable.20261226090653/GeoPreviewer-5.0.3-stable.20261226090653-win-x64-self-contained-setup.exe"
+                   aria-label="下载 GeoPreviewer 5.0.3 自包含版"
+                   data-aria-en="Download GeoPreviewer 5.0.3 self-contained edition">
+                  <span class="release-download-copy">
+                    <b data-copy-en="Self-contained">自包含版</b>
+                    <small data-copy-en="No .NET required">无需预装 .NET</small>
+                  </span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18h14"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+            <article class="release-view" data-version-panel="gdb-v4-3-0" hidden>
               <div class="release-watermark" aria-hidden="true">4.3.0</div>
               <p data-copy-en="Available release">可下载版本</p>
               <h2>GeoPreviewer</h2>
@@ -98,7 +118,7 @@
                 <time datetime="2026-11-10" data-copy-en="Released 2026-11-10">2026.11.10 发布</time>
               </div>
               <div class="release-downloads">
-                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v4.3.0-stable.20261109002000/GeoPreviewer-4.3.0-stable.20261109002000-win-x64-framework-dependent-setup.exe"
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v4.3.0-stable.20261109002000/GeoPreviewer-4.3.0-stable.20261109002000-win-x64-framework-dependent-setup.exe"
                    aria-label="下载 GeoPreviewer 4.3.0 框架依赖版"
                    data-aria-en="Download GeoPreviewer 4.3.0 framework-dependent edition">
                   <span class="release-download-copy">
@@ -109,7 +129,7 @@
                     <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18h14"></path>
                   </svg>
                 </a>
-                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v4.3.0-stable.20261109002000/GeoPreviewer-4.3.0-stable.20261109002000-win-x64-self-contained-setup.exe"
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v4.3.0-stable.20261109002000/GeoPreviewer-4.3.0-stable.20261109002000-win-x64-self-contained-setup.exe"
                    aria-label="下载 GeoPreviewer 4.3.0 自包含版"
                    data-aria-en="Download GeoPreviewer 4.3.0 self-contained edition">
                   <span class="release-download-copy">
@@ -135,7 +155,7 @@
                 <time datetime="2026-10-20" data-copy-en="Released 2026-10-20">2026.10.20 发布</time>
               </div>
               <div class="release-downloads">
-                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v4.2.1-stable.20261019234418/GeoPreviewer-4.2.1-stable.20261019234418-win-x64-framework-dependent-setup.exe"
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v4.2.1-stable.20261019234418/GeoPreviewer-4.2.1-stable.20261019234418-win-x64-framework-dependent-setup.exe"
                    aria-label="下载 GeoPreviewer 4.2.1 框架依赖版"
                    data-aria-en="Download GeoPreviewer 4.2.1 framework-dependent edition">
                   <span class="release-download-copy">
@@ -146,7 +166,7 @@
                     <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18h14"></path>
                   </svg>
                 </a>
-                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v4.2.1-stable.20261019234418/GeoPreviewer-4.2.1-stable.20261019234418-win-x64-self-contained-setup.exe"
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v4.2.1-stable.20261019234418/GeoPreviewer-4.2.1-stable.20261019234418-win-x64-self-contained-setup.exe"
                    aria-label="下载 GeoPreviewer 4.2.1 自包含版"
                    data-aria-en="Download GeoPreviewer 4.2.1 self-contained edition">
                   <span class="release-download-copy">
@@ -171,7 +191,7 @@
                 <time datetime="2026-10-14" data-copy-en="Released 2026-10-14">2026.10.14 发布</time>
               </div>
               <div class="release-downloads">
-                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v4.2.0-stable.20261014030027/GeoPreviewer-4.2.0-stable.20261014030027-win-x64-framework-dependent-setup.exe"
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v4.2.0-stable.20261014030027/GeoPreviewer-4.2.0-stable.20261014030027-win-x64-framework-dependent-setup.exe"
                    aria-label="下载 GeoPreviewer 4.2.0 框架依赖版"
                    data-aria-en="Download GeoPreviewer 4.2.0 framework-dependent edition">
                   <span class="release-download-copy">
@@ -182,7 +202,7 @@
                     <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18h14"></path>
                   </svg>
                 </a>
-                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v4.2.0-stable.20261014030027/GeoPreviewer-4.2.0-stable.20261014030027-win-x64-self-contained-setup.exe"
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v4.2.0-stable.20261014030027/GeoPreviewer-4.2.0-stable.20261014030027-win-x64-self-contained-setup.exe"
                    aria-label="下载 GeoPreviewer 4.2.0 自包含版"
                    data-aria-en="Download GeoPreviewer 4.2.0 self-contained edition">
                   <span class="release-download-copy">
@@ -207,7 +227,7 @@
                 <time datetime="2026-09-29" data-copy-en="Released 2026-09-29">2026.09.29 发布</time>
               </div>
               <div class="release-downloads">
-                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v4.1.1-stable.20260929151814/GeoPreviewer-4.1.1-stable.20260929151814-win-x64-framework-dependent-setup.exe"
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v4.1.1-stable.20260929151814/GeoPreviewer-4.1.1-stable.20260929151814-win-x64-framework-dependent-setup.exe"
                    aria-label="下载 GeoPreviewer 4.1.1 框架依赖版"
                    data-aria-en="Download GeoPreviewer 4.1.1 framework-dependent edition">
                   <span class="release-download-copy">
@@ -218,7 +238,7 @@
                     <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18h14"></path>
                   </svg>
                 </a>
-                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v4.1.1-stable.20260929151814/GeoPreviewer-4.1.1-stable.20260929151814-win-x64-self-contained-setup.exe"
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v4.1.1-stable.20260929151814/GeoPreviewer-4.1.1-stable.20260929151814-win-x64-self-contained-setup.exe"
                    aria-label="下载 GeoPreviewer 4.1.1 自包含版"
                    data-aria-en="Download GeoPreviewer 4.1.1 self-contained edition">
                   <span class="release-download-copy">
@@ -243,7 +263,7 @@
                 <time datetime="2026-09-23" data-copy-en="Released September 23, 2026">2026年9月23日发布</time>
               </div>
               <div class="release-downloads">
-                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v4.1-stable.20260923032004/GeoPreviewer-4.1-stable.20260923034436-win-x64-framework-dependent-setup.exe"
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v4.1-stable.20260923032004/GeoPreviewer-4.1-stable.20260923034436-win-x64-framework-dependent-setup.exe"
                    aria-label="下载 GeoPreviewer 4.1 框架依赖版"
                    data-aria-en="Download GeoPreviewer 4.1 framework-dependent edition">
                   <span class="release-download-copy">
@@ -254,7 +274,7 @@
                     <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18h14"></path>
                   </svg>
                 </a>
-                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v4.1-stable.20260923032004/GeoPreviewer-4.1-stable.20260923034436-win-x64-self-contained-setup.exe"
+                <a class="release-download" href="https://github.com/SpDDoggy/GeoPreviewer/releases/download/v4.1-stable.20260923032004/GeoPreviewer-4.1-stable.20260923034436-win-x64-self-contained-setup.exe"
                    aria-label="下载 GeoPreviewer 4.1 自包含版"
                    data-aria-en="Download GeoPreviewer 4.1 self-contained edition">
                   <span class="release-download-copy">
@@ -361,25 +381,6 @@
                   <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18h14"></path>
                 </svg>
               </a>
-            </article>
-          </div>
-        </section>
-
-        <section class="product-panel" id="panel-dvstudio" role="tabpanel"
-                 aria-labelledby="tab-dvstudio" data-product-panel="dvstudio" hidden>
-          <aside class="version-rail version-rail-list-only">
-            <div class="version-list" aria-label="DvStudio 版本" data-aria-en="DvStudio versions">
-              <div class="version-empty" data-copy-en="No releases">暂无版本</div>
-            </div>
-          </aside>
-
-          <div class="release-stage">
-            <article class="release-view unreleased-release is-active">
-              <div class="release-watermark" aria-hidden="true">DS</div>
-              <p data-copy-en="ArcGIS Pro toolkit">ArcGIS Pro 工具套件</p>
-              <h2>DvStudio</h2>
-              <strong class="preparing-status" data-copy-en="Not publicly released">尚未公开发布</strong>
-              <a class="product-overview-link" href="../products/dvstudio/" data-copy-en="Explore tools">浏览工具</a>
             </article>
           </div>
         </section>

@@ -633,7 +633,7 @@ html[data-theme="dark"] .preparing-status {
   }
 
   .product-tabs {
-    grid-auto-columns: minmax(170px, 64vw);
+    grid-auto-columns: minmax(0, 1fr);
   }
 
   .download-workbench,
@@ -716,8 +716,14 @@ html[data-theme="dark"] .preparing-status {
   }
 
   .product-tab {
+    grid-template-columns: 1fr;
     min-height: 50px;
-    padding-inline: 14px;
+    padding-inline: 4px;
+    text-align: center;
+  }
+
+  .product-tab span {
+    display: none;
   }
 
   .release-view {

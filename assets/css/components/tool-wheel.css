@@ -62,11 +62,13 @@
 }
 
 .segment-controls {
+  pointer-events: none;
   position: absolute;
   inset: 0;
 }
 
 .tool-sector {
+  pointer-events: auto;
   position: absolute;
   z-index: 4;
   display: grid;
@@ -104,7 +106,9 @@
   width: clamp(27px, 3vw, 42px);
   height: clamp(27px, 3vw, 42px);
   overflow: visible;
-  fill: currentColor;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
   stroke: currentColor;
   stroke-width: 1.3;
 }
@@ -288,7 +292,7 @@ html[data-theme="dark"] .compass-label {
 
 @media (max-width: 430px) {
   .tool-sector {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 

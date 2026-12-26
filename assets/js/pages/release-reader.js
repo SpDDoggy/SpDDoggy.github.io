@@ -4,19 +4,11 @@ export const initializeReleaseReader = () => {
   const tocTitle = document.querySelector("[data-release-toc-title]");
   const tocLinks = document.querySelector("[data-release-toc-links]");
   let sectionObserver = null;
-  let selectedVersion = "v4-3-0";
-
-  const versionLabels = Object.freeze({
-    "v4-3-0": "4.3.0",
-    "v4-2-1": "4.2.1",
-    "v4-2-0": "4.2.0",
-    "v4-1-1": "4.1.1",
-    "v4-1": "4.1",
-    v4: "V4",
-    v3: "V3",
-    v2: "V2",
-    v1: "V1"
-  });
+  const versionLabels = Object.freeze(Object.fromEntries(
+    versionControls.map(control => [control.dataset.versionTarget, control.querySelector("b").textContent])
+  ));
+  const latestVersion = versionControls[0].dataset.versionTarget;
+  let selectedVersion = latestVersion;
 
   const setCurrentSection = (sectionId) => {
     if (!tocLinks) return;
@@ -100,7 +92,7 @@ export const initializeReleaseReader = () => {
   });
 
   const requestedVersion = new URL(window.location.href).searchParams.get("version");
-  const initialVersion = versionLabels[requestedVersion] ? requestedVersion : "v4-3-0";
+  const initialVersion = Object.hasOwn(versionLabels, requestedVersion) ? requestedVersion : latestVersion;
   selectVersion(initialVersion, false);
   if (requestedVersion && requestedVersion !== initialVersion) {
     const nextUrl = new URL(window.location.href);

@@ -4,7 +4,7 @@ const homeCopy = {
     siteTools: "站点工具",
     titleLead: "尽力让地理数据",
     titleAccent: "触手可及",
-    intro: "ArcGIS Pro 工具、空间数据浏览、地形渲染。",
+    intro: "GIS 与 CAD 数据浏览 · 三维地形渲染",
     goDownloads: "前往下载",
     contactAuthor: "联系作者",
     languageAction: "切换为英文",
@@ -15,14 +15,14 @@ const homeCopy = {
     previousProductAction: "上一个产品",
     nextProductAction: "下一个产品",
     pageTitle: "DvSpatial",
-    pageDescription: "David 的 GIS 软件、ArcGIS Pro 工具与空间智能实践入口。"
+    pageDescription: "DvSpatial 提供 GeoPreviewer 和 DEMStudio，用于浏览 GIS 与 CAD 数据、渲染地形与出图。"
   },
   en: {
     skipLink: "Skip to main content",
     siteTools: "Site tools",
     titleLead: "Making geospatial data",
     titleAccent: "within reach",
-    intro: "ArcGIS Pro tools. Spatial data inspection. Terrain rendering.",
+    intro: "GIS and CAD viewing · 3D terrain rendering",
     goDownloads: "Go to downloads",
     contactAuthor: "Contact author",
     languageAction: "Switch to Chinese",
@@ -33,7 +33,7 @@ const homeCopy = {
     previousProductAction: "Previous product",
     nextProductAction: "Next product",
     pageTitle: "DvSpatial",
-    pageDescription: "Independent GIS software, ArcGIS Pro tools, and spatial intelligence practice by David."
+    pageDescription: "Explore GIS and CAD data with GeoPreviewer and render terrain with DEMStudio."
   }
 };
 

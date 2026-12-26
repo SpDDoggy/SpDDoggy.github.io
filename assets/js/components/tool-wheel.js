@@ -1,10 +1,4 @@
 const iconMarkup = {
-  layers: `
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16 4 27 10 16 16 5 10 16 4Z"></path>
-      <path d="m5 15 11 6 11-6"></path>
-      <path d="m5 20 11 6 11-6"></path>
-    </svg>`,
   database: `
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <ellipse cx="16" cy="7" rx="9" ry="4"></ellipse>
@@ -97,7 +91,7 @@ export const initializeToolWheel = (products) => {
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("class", "segment-path");
     path.setAttribute("d", ringSegmentPath(startAngle, endAngle));
-    pathGroup.append(path);
+
 
     const control = document.createElement(product.pageUrl ? "a" : "button");
     control.className = "tool-sector";
@@ -117,6 +111,23 @@ export const initializeToolWheel = (products) => {
     } else {
       control.type = "button";
       control.setAttribute("aria-pressed", "false");
+    }
+
+    path.addEventListener("pointerenter", () => selectProduct(index));
+    if (control instanceof HTMLAnchorElement) {
+      const link = document.createElementNS(path.namespaceURI, "a");
+      link.setAttribute("href", control.href);
+      link.setAttribute("tabindex", "-1");
+      link.addEventListener("click", event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        control.click();
+      });
+      link.append(path);
+      pathGroup.append(link);
+    } else {
+      path.addEventListener("click", () => control.click());
+      pathGroup.append(path);
     }
 
     const label = document.createElement("span");
