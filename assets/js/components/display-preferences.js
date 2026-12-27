@@ -4,7 +4,7 @@ const homeCopy = {
     siteTools: "站点工具",
     titleLead: "尽力让地理数据",
     titleAccent: "触手可及",
-    intro: "GIS 与 CAD 数据浏览 · 三维地形渲染",
+    intro: "浏览 GIS 与 CAD 数据，渲染三维地形。",
     goDownloads: "前往下载",
     contactAuthor: "联系作者",
     languageAction: "切换为英文",
@@ -20,10 +20,10 @@ const homeCopy = {
   en: {
     skipLink: "Skip to main content",
     siteTools: "Site tools",
-    titleLead: "Making geospatial data",
-    titleAccent: "within reach",
-    intro: "GIS and CAD viewing · 3D terrain rendering",
-    goDownloads: "Go to downloads",
+    titleLead: "Geospatial data,",
+    titleAccent: "within reach.",
+    intro: "View GIS and CAD files. Render terrain in 3D.",
+    goDownloads: "Downloads",
     contactAuthor: "Contact author",
     languageAction: "Switch to Chinese",
     themeLightAction: "Switch to light mode",
@@ -147,7 +147,7 @@ export const initializeDisplayPreferences = () => {
     });
 
     languageLabels.forEach((label) => {
-      label.textContent = isEnglish ? "EN" : "CN";
+      label.textContent = isEnglish ? "中文" : "EN";
     });
     languageButtons.forEach((button) => {
       button.setAttribute("aria-label", dictionary.languageAction);

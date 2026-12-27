@@ -21,7 +21,7 @@ const pointOnCircle = (radius, angle) => {
 };
 
 const ringSegmentPath = (startAngle, endAngle) => {
-  const outerRadius = 48;
+  const outerRadius = 45;
   const innerRadius = 17.5;
   const outerStart = pointOnCircle(outerRadius, startAngle);
   const outerEnd = pointOnCircle(outerRadius, endAngle);
@@ -75,7 +75,7 @@ export const initializeToolWheel = (products) => {
 
   const segmentAngle = 360 / products.length;
   const gapAngle = Math.min(1.8, 7 / products.length);
-  const labelRadius = products.length === 2 ? 34 : products.length <= 5 ? 36 : 37;
+  const labelRadius = products.length === 2 ? 29 : products.length <= 5 ? 36 : 37;
   const labelWidth = products.length === 2 ? 44 : products.length <= 4 ? 31 : products.length <= 5 ? 26 : products.length <= 6 ? 23 : 19;
 
   wheel.style.setProperty("--segment-count", String(products.length));
@@ -133,6 +133,10 @@ export const initializeToolWheel = (products) => {
     const label = document.createElement("span");
     label.textContent = product.name;
     control.append(label);
+    const kind = document.createElement("small");
+    const translate = () => kind.textContent = document.documentElement.lang === "en" ? ["GIS & CAD", "Terrain rendering"][index] : ["空间数据浏览", "地形渲染"][index];
+    document.addEventListener("dvspatial:languagechange",translate);
+    translate();control.append(kind);
     control.addEventListener("pointerenter", () => selectProduct(index));
     control.addEventListener("focus", () => selectProduct(index));
     segmentControls.append(control);

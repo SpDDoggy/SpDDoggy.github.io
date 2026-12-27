@@ -1,0 +1,304 @@
+{
+  "doc": "mist",
+  "base": 0,
+  "page": {
+    "size": [
+      1800,
+      1040
+    ],
+    "paper": "#f0ead7"
+  },
+  "ops": [
+    {
+      "batch": [
+        {
+          "id": "mist",
+          "kind": "wash",
+          "box": [
+            0,
+            0,
+            1800,
+            1040
+          ],
+          "grade": {
+            "seed": 72,
+            "period": [
+              0.28,
+              0.09
+            ],
+            "value": "y+cloud*.095",
+            "ramp": [
+              [
+                -0.2,
+                "#e1dbc6"
+              ],
+              [
+                0.37,
+                "#f8efdb"
+              ],
+              [
+                0.7,
+                "#dfdac8"
+              ],
+              [
+                1,
+                "#e1decb"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "moon",
+          "kind": "dot",
+          "at": [
+            588,
+            382
+          ],
+          "radius": 96,
+          "fill": "#ca5539"
+        },
+        {
+          "id": "mountains",
+          "kind": "panorama",
+          "source": "n00e115",
+          "box": [
+            0,
+            0,
+            1800,
+            1040
+          ],
+          "yaw": 345,
+          "pitch": 13,
+          "span": 88500,
+          "lift": 19,
+          "azimuth": 300,
+          "baseline": 0.99,
+          "base": 0,
+          "value": "height*.46+shade*.54",
+          "ramp": [
+            [
+              0,
+              "#080e12"
+            ],
+            [
+              1,
+              "#f5f4e8"
+            ]
+          ],
+          "light": 0,
+          "density": 1,
+          "mist": "#f0ead7",
+          "grade": {
+            "seed": 85,
+            "period": [
+              0.24,
+              0.063
+            ],
+            "value": "depth*.93+luma*.29+.06*cloud+.014*grain-.23*y+.095",
+            "ramp": [
+              [
+                0.04,
+                "#0e2224"
+              ],
+              [
+                0.22,
+                "#1d3a38"
+              ],
+              [
+                0.42,
+                "#46645a"
+              ],
+              [
+                0.58,
+                "#84978a"
+              ],
+              [
+                0.76,
+                "#bfc6b1"
+              ],
+              [
+                0.94,
+                "#e0ddc9"
+              ],
+              [
+                1.05,
+                "#f2ecd9"
+              ]
+            ],
+            "alpha": "1-smooth(.82,1,depth)"
+          }
+        },
+        {
+          "id": "veil",
+          "kind": "wash",
+          "box": [
+            0,
+            0,
+            1800,
+            1040
+          ],
+          "grade": {
+            "seed": 231,
+            "period": [
+              0.29,
+              0.063
+            ],
+            "value": "cloud",
+            "ramp": [
+              [
+                -2,
+                "#d4d8c8"
+              ],
+              [
+                1,
+                "#f4efdd"
+              ]
+            ],
+            "alpha": "smooth(.05,1.23,cloud+.035*grain)*smooth(.08,.34,y)*(1-smooth(.69,.96,y))*.79"
+          }
+        },
+        {
+          "id": "near",
+          "kind": "panorama",
+          "source": "n00e115",
+          "box": [
+            0,
+            -165,
+            1800,
+            1205
+          ],
+          "yaw": 185,
+          "pitch": 12,
+          "span": 88500,
+          "lift": 14,
+          "azimuth": 300,
+          "baseline": 0.95,
+          "base": 0,
+          "value": "height*.46+shade*.54",
+          "ramp": [
+            [
+              0,
+              "#080e12"
+            ],
+            [
+              1,
+              "#f5f4e8"
+            ]
+          ],
+          "light": 0,
+          "density": 1,
+          "mist": "#f0ead7",
+          "grade": {
+            "value": "luma*.67+depth*.7+cloud*.068+.04*grain",
+            "ramp": [
+              [
+                0.03,
+                "#0b1d21"
+              ],
+              [
+                0.4,
+                "#0e292a"
+              ],
+              [
+                0.61,
+                "#2e4c45"
+              ],
+              [
+                0.74,
+                "#49645a"
+              ],
+              [
+                1,
+                "#a8b19e"
+              ]
+            ],
+            "alpha": "1-smooth(.35,.62,depth)"
+          }
+        },
+        {
+          "id": "top",
+          "kind": "text",
+          "at": [
+            1545,
+            212
+          ],
+          "text": "烟",
+          "face": "script",
+          "size": 149,
+          "fill": "#152b2a",
+          "track": 0,
+          "align": "center"
+        },
+        {
+          "id": "lower",
+          "kind": "text",
+          "at": [
+            1545,
+            352
+          ],
+          "text": "岚",
+          "face": "script",
+          "size": 149,
+          "fill": "#152b2a",
+          "track": 0,
+          "align": "center"
+        },
+        {
+          "id": "seal",
+          "kind": "rect",
+          "box": [
+            1523,
+            395,
+            44,
+            45
+          ],
+          "fill": "#b4412c"
+        },
+        {
+          "id": "sign",
+          "kind": "text",
+          "at": [
+            1545,
+            430
+          ],
+          "text": "山",
+          "face": "li",
+          "size": 36,
+          "fill": "#f0ead7",
+          "track": 0,
+          "align": "center"
+        },
+        {
+          "id": "paper",
+          "kind": "wash",
+          "box": [
+            0,
+            0,
+            1800,
+            1040
+          ],
+          "grade": {
+            "seed": 321,
+            "value": "grain+.5*cloud",
+            "period": [
+              0.021,
+              0.04
+            ],
+            "ramp": [
+              [
+                -2,
+                "#000000"
+              ],
+              [
+                2,
+                "#ffffff"
+              ]
+            ]
+          },
+          "blend": "overlay",
+          "opacity": 0.14
+        }
+      ]
+    }
+  ]
+}

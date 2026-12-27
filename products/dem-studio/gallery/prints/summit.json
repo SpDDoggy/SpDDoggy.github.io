@@ -1,0 +1,252 @@
+{
+  "doc": "summit",
+  "base": 0,
+  "page": {
+    "size": [
+      1280,
+      1680
+    ],
+    "paper": "#101f32"
+  },
+  "ops": [
+    {
+      "batch": [
+        {
+          "id": "sky",
+          "kind": "wash",
+          "box": [
+            0,
+            0,
+            1280,
+            1680
+          ],
+          "grade": {
+            "value": "y+.023*cloud+.014*grain",
+            "ramp": [
+              [
+                0,
+                "#c33423"
+              ],
+              [
+                0.17,
+                "#ec5830"
+              ],
+              [
+                0.43,
+                "#ffb164"
+              ],
+              [
+                0.65,
+                "#ffe8b5"
+              ]
+            ],
+            "period": [
+              0.35,
+              0.11
+            ]
+          }
+        },
+        {
+          "id": "disc",
+          "kind": "dot",
+          "at": [
+            406,
+            443
+          ],
+          "radius": 302,
+          "fill": "#fff1c9"
+        },
+        {
+          "id": "clouds",
+          "kind": "wash",
+          "box": [
+            0,
+            0,
+            1280,
+            1680
+          ],
+          "grade": {
+            "seed": 91,
+            "period": [
+              0.44,
+              0.022
+            ],
+            "value": "cloud",
+            "ramp": [
+              [
+                -2,
+                "#ff9d55"
+              ],
+              [
+                2,
+                "#ffe2a1"
+              ]
+            ],
+            "alpha": "smooth(.65,1,cloud+.04*grain)*smooth(.08,.32,y)*.64"
+          }
+        },
+        {
+          "id": "mountain",
+          "kind": "panorama",
+          "source": "everest",
+          "box": [
+            0,
+            0,
+            1280,
+            1680
+          ],
+          "lighting": "clay",
+          "span": 11800,
+          "yaw": 106,
+          "pitch": 17,
+          "lift": 1.65,
+          "azimuth": 227,
+          "altitude": 30,
+          "aim": [
+            0.52375,
+            0.49680555555555556,
+            0.49,
+            0.302
+          ],
+          "grade": {
+            "value": "luma*.72+.43*(depth-.46)-.89*smooth(.48,.88,y)+.01*grain+.017*cloud",
+            "ramp": [
+              [
+                -0.1,
+                "#101f32"
+              ],
+              [
+                0.19,
+                "#101f32"
+              ],
+              [
+                0.203,
+                "#1c374e"
+              ],
+              [
+                0.36,
+                "#1c374e"
+              ],
+              [
+                0.37,
+                "#3e606c"
+              ],
+              [
+                0.46,
+                "#3e606c"
+              ],
+              [
+                0.47,
+                "#c45235"
+              ],
+              [
+                0.53,
+                "#d06437"
+              ],
+              [
+                0.55,
+                "#ffa855"
+              ],
+              [
+                0.63,
+                "#ffac5c"
+              ],
+              [
+                0.64,
+                "#ffda8c"
+              ],
+              [
+                0.72,
+                "#ffebbc"
+              ]
+            ],
+            "alpha": "1-smooth(.54,.635,depth)"
+          }
+        },
+        {
+          "id": "base",
+          "kind": "rect",
+          "box": [
+            0,
+            1150,
+            1280,
+            530
+          ],
+          "fill": {
+            "from": [
+              0,
+              1150
+            ],
+            "to": [
+              0,
+              1370
+            ],
+            "colors": [
+              "#101f3200",
+              "#101f32"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "at": [
+            640,
+            1494
+          ],
+          "text": "EVEREST",
+          "face": "gill",
+          "size": 185,
+          "fill": "#ffe8b5",
+          "track": 22,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "id": "legend",
+          "kind": "text",
+          "at": [
+            640,
+            1578
+          ],
+          "text": "HIMALAYA   /   8,849 M",
+          "face": "gill",
+          "size": 30,
+          "fill": "#ff995b",
+          "track": 10,
+          "align": "center"
+        },
+        {
+          "id": "paper",
+          "kind": "wash",
+          "box": [
+            0,
+            0,
+            1280,
+            1680
+          ],
+          "grade": {
+            "seed": 321,
+            "value": "grain+.5*cloud",
+            "period": [
+              0.021,
+              0.04
+            ],
+            "ramp": [
+              [
+                -2,
+                "#000000"
+              ],
+              [
+                2,
+                "#ffffff"
+              ]
+            ]
+          },
+          "blend": "overlay",
+          "opacity": 0.155
+        }
+      ]
+    }
+  ]
+}

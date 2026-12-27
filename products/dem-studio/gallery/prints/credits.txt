@@ -1,0 +1,9 @@
+地形版画　/　DEMStudio
+
+珠峰　Copernicus DEM GLO-30
+制作使用 Copernicus WorldDEM-30，© DLR e.V. 2010–2014，© Airbus Defence and Space GmbH 2014–2018，由欧盟和欧洲空间局通过 COPERNICUS 提供，保留所有权利。依法或依委托负责哥白尼计划的组织不对该模型的任何使用承担责任。
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+
+夜航　FathomDEM N00E115。色带按高程绘制，不表示可通航范围。
+伊斯基亚　FathomDEM N40E013。岛外线条为装饰线，不表示水深。
+烟岚　FathomDEM N00E115。同一地形的两个视角合成。

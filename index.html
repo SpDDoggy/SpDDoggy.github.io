@@ -9,14 +9,16 @@
   <script src="assets/js/components/theme-boot.js?v=20260729-3"></script>
   <link rel="icon" href="assets/images/brand/favicon.svg?v=20260728-5" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css?v=20261227-1">
-</head>
+<link rel="stylesheet" href="assets/css/typography.css?v=20261227-4">
+<link rel="stylesheet" href="assets/css/navigation.css?v=20261227-4">
+<link rel="stylesheet" href="assets/css/contour.css?v=20261227-4"></head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要内容</a>
 
   <header class="site-header">
     <div class="shell header-layout">
       <a class="brand" href="./" aria-label="DvSpatial 首页" data-aria-en="DvSpatial home">
-        <strong><span>Dv</span>Spatial</strong>
+        <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M3 25 16 7l5 7 4-5 12 16-17 10Z" fill="#155ad4"/><path d="m6 21 10-6 5 4 5-2 8 5M4 26l12-6 5 4 5-2 9 4M10 29l6-4 5 4 6-2 3 2" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>DvSpatial</strong>
       </a>
 
       <div data-site-tools></div>
@@ -25,8 +27,8 @@
 
   <main class="landing" id="main">
     <div class="map-layer" aria-hidden="true">
-      <img id="hero-map" src="assets/images/spatial/fictional-river-delta-v1.png?v=20260729-2"
-           width="1672" height="941" alt="" fetchpriority="high" decoding="async">
+      <img id="hero-map" src="assets/images/spatial/contours.svg"
+           width="1600" height="1000" alt="" fetchpriority="high" decoding="async">
       <div class="map-wash"></div>
     </div>
 
@@ -36,7 +38,7 @@
     <div class="shell hero-layout">
       <section class="hero-copy" aria-labelledby="hero-title">
         <h1 id="hero-title"><span data-i18n="titleLead">尽力让地理数据</span><em data-i18n="titleAccent">触手可及</em></h1>
-        <p class="hero-intro" data-i18n="intro">GIS 与 CAD 数据浏览 · 三维地形渲染</p>
+        <p class="hero-intro" data-i18n="intro">浏览 GIS 与 CAD 数据，渲染三维地形。</p>
 
         <div class="hero-actions">
           <a class="button button-primary" href="downloads/">
@@ -49,8 +51,7 @@
               </svg>
             </span>
           </a>
-          <button class="button button-secondary button-placeholder" type="button" disabled
-                  data-i18n="contactAuthor">联系作者</button>
+
         </div>
       </section>
 
@@ -61,21 +62,19 @@
         <div class="compass-label compass-west" aria-hidden="true"><b>270°</b><span>W</span></div>
 
         <div class="wheel" id="tool-wheel" data-active="0">
-          <div class="tick-ring" aria-hidden="true"></div>
+          <svg class="scale" viewBox="0 0 500 500" aria-hidden="true"><path transform="rotate(0 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(3 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(6 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(9 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(12 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(15 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(18 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(21 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(24 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(27 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(30 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(33 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(36 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(39 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(42 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(45 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(48 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(51 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(54 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(57 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(60 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(63 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(66 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(69 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(72 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(75 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(78 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(81 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(84 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(87 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(90 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(93 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(96 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(99 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(102 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(105 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(108 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(111 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(114 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(117 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(120 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(123 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(126 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(129 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(132 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(135 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(138 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(141 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(144 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(147 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(150 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(153 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(156 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(159 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(162 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(165 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(168 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(171 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(174 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(177 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(180 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(183 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(186 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(189 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(192 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(195 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(198 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(201 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(204 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(207 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(210 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(213 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(216 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(219 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(222 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(225 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(228 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(231 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(234 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(237 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(240 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(243 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(246 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(249 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(252 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(255 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(258 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(261 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(264 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(267 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(270 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(273 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(276 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(279 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(282 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(285 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(288 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(291 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(294 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(297 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(300 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(303 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(306 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(309 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(312 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(315 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(318 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(321 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(324 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(327 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(330 250 250)" d="M250 4v14" stroke-width="1.8"/><path transform="rotate(333 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(336 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(339 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(342 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(345 250 250)" d="M250 4v9" stroke-width="1"/><path transform="rotate(348 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(351 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(354 250 250)" d="M250 4v5" stroke-width="1"/><path transform="rotate(357 250 250)" d="M250 4v5" stroke-width="1"/></svg>
           <svg class="segment-layer" viewBox="0 0 100 100" aria-hidden="true">
             <g data-segment-paths></g>
           </svg>
           <div class="segment-controls" data-segment-controls></div>
 
           <div class="wheel-center" aria-live="polite">
-            <h2 data-active-name>GeoPreviewer</h2>
+            <svg class="needle" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 64 50 50 44 36 50Z" fill="#1767ed"/><path d="M50 96 36 50 50 56 64 50Z" fill="#a2b7d1"/><circle cx="50" cy="50" r="4.6" fill="currentColor"/></svg><h2 data-active-name>GeoPreviewer</h2>
           </div>
         </div>
       </section>
     </div>
 
   </main>
-
-  <script type="module" src="assets/js/pages/home.js?v=20261227-1"></script>
-</body>
-</html>
+<script type="module" src="assets/js/pages/home.js?v=20261227-4"></script>
+</body></html>

@@ -1,0 +1,39 @@
+.reader .wall{width:min(1100px,86vw);grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,30px);align-items:start}
+.reader .wall .tile:nth-child(n){position:relative;grid-column:auto;grid-row:auto;aspect-ratio:auto;border-radius:1px;box-shadow:0 10px 24px -15px #19345155}
+.reader .wall .tile:nth-child(4){grid-column:1/-1}
+.reader .wall .tile:nth-child(n) img{display:block;position:static;width:100%;height:auto;object-fit:contain}
+.reader .wall .tile:nth-child(1){margin-top:1.42vw}
+.reader .wall .tile:nth-child(3){margin-top:2vw}
+.stage .split{grid-template-columns:minmax(0,1.32fr) minmax(405px,1fr);gap:4vw}
+.stage .canvas img{max-height:calc(100svh - 188px)}
+.stage .recipe{max-height:calc(100svh - 185px)}
+.stage .meta,.assets{font:13px/1.6 var(--sans);color:var(--sub)}
+.stage .meta{margin-top:7px}
+.kinds,.assets{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.kinds{margin-top:20px;border-bottom:1px solid var(--rule)}
+.kinds button{color:var(--sub);font-size:14px;line-height:1.35;min-height:38px}
+.kinds button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px currentColor}
+.stage .prompt-head{margin:0;border:none;padding:16px 0 12px}
+.stage .engine{color:var(--sub);font:500 14px/1.5 var(--sans)}
+.stage .prompt{font:15px/1.74 var(--sans);min-height:135px}
+.stage .assets{padding-top:15px}
+.stage .assets a{color:var(--sub)}
+html body .stage .recipe h1{margin:6px 0}
+@media(max-width:900px){
+.stage .split{grid-template-columns:1fr}
+.stage .canvas img{max-height:55svh}
+.stage .recipe{max-height:none}
+.kinds{gap:12px}
+.kinds button{font-size:13px}
+.stage .prompt{overflow:auto;max-height:58svh}
+}
+@media(max-width:620px){
+.reader .wall{width:91vw;grid-template-columns:1fr 1fr;gap:12px}
+.reader .wall .tile:nth-child(n){margin:0;grid-column:auto;grid-row:auto}
+.reader .wall .tile:nth-child(3){grid-column:1/-1;width:73%;justify-self:center}
+.reader .wall .tile:nth-child(4){grid-column:1/-1}
+.stage .engine{font-size:12px}
+.stage .copy{padding:0 8px;font-size:13px;gap:5px}
+}
+@media(max-height:700px){.stage .recipe{max-height:none}.stage .prompt{max-height:55vh}}
+.stage .canvas{min-width:0}.stage .recipe{overflow-wrap:anywhere}.stage .split{min-width:0}@media(max-width:900px){.stage .split{grid-template-columns:minmax(0,1fr)}}

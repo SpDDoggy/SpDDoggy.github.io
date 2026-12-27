@@ -1,0 +1,23 @@
+.version-trigger,.versions{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+body .version-trigger{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--accent);font-size:18px;font-weight:550;height:38px;padding:0 10px;line-height:1;transition:background .15s,border-color .15s}
+body .version-trigger:hover,.version-trigger[aria-expanded=true]{background:#508df010;border-color:#528de83a}
+body .version-trigger:focus-visible{outline:2px solid #4486da66;outline-offset:2px}
+body .version-trigger svg{position:static;transform:none;transition:transform .16s}
+.version-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+.versions{position:fixed;z-index:1500;width:min(267px,calc(100vw - 16px));box-sizing:border-box;overflow:auto;overscroll-behavior:contain;background:#fff;color:#20334e;border:1px solid #d5e1f0;padding:6px;box-shadow:0 10px 35px #1434581c,0 2px 7px #1b41600b;border-radius:12px;scrollbar-width:thin;scrollbar-color:#b3c6dc transparent}
+.versions[hidden]{display:none}
+.versions [role=option]{display:grid;align-items:center;grid-template-columns:1fr auto 16px;gap:14px;padding:0 11px;height:40px;line-height:1;text-align:left;font-size:15px;border-radius:7px;cursor:pointer}
+.versions time{color:#60728b;font-size:12px}
+.versions [aria-selected=true]{color:var(--accent);font-weight:600}
+.versions [aria-selected=true]:after{content:'';width:10px;height:5px;transform:rotate(-45deg) translateY(-2px);border-bottom:1.8px solid currentColor;border-left:1.8px solid currentColor}
+.versions .cursor,.versions [role=option]:hover{background:rgb(68 137 234 / 10%)}
+.versions:has([role=option]:hover) .cursor:not(:hover){background:transparent}
+[data-theme=dark] .versions{background:#172638;border-color:#334c65;color:#e8eff7;box-shadow:0 15px 40px #0005}
+[data-theme=dark] .versions time{color:#a8b9d1}
+@media(max-width:500px){body .version-trigger{font-size:16px;padding-inline:7px;gap:6px}.editions{gap:10px}}
+.versions [role=option]{height:36px}
+@media(max-width:700px){.versions [role=option]{height:42px}}
+
+.versions [role=option] span{white-space:nowrap}
+.official{border-top:1px solid var(--rule);padding-top:19px;text-align:right;font-size:14px}
+@media(max-width:440px){.editions{flex-wrap:wrap;row-gap:4px}.editions .version-trigger{white-space:nowrap;font-size:15px}}
