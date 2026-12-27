@@ -53,3 +53,6 @@ html .landing .map-layer .map-wash{background:linear-gradient(var(--paper) 0%,tr
 @media(max-width:900px){
  html[data-theme] .map-layer #hero-map{object-fit:cover;opacity:.155;object-position:52% center}
 }
+html:lang(en) .hero-copy{container-type:inline-size;min-width:0;width:100%}
+html:lang(en) body .hero-copy h1{font-size:min(60px,4vw,10cqi)!important}
+@media(max-width:900px){html:lang(en) body .hero-copy h1{font-size:min(44px,10cqi)!important}}
