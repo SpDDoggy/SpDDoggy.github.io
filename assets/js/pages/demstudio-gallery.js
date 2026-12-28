@@ -1036,23 +1036,46 @@ function readRecipe(w){
  }).finally(()=>pending.delete(w.id));
  pending.set(w.id,request);
 }
-let row,remaining=0;
+// Keep the opening spread. Use intrinsic ratios for every subsequent row.
+const opening=4;
+const narrow=matchMedia('(max-width:700px)');
+const ratio=w=>w.width/w.height;
 const tiles=works.map((w,i)=>{
  const tile=document.createElement('button'),img=new Image();
- tile.className='tile';if(w.dem)img.loading='lazy';img.src=new URL(w.preview,root);img.width=w.width;img.height=w.height;img.style.viewTransitionName='art-'+i;
- if(w.dem){
-  img.decoding='async';
-  if(!remaining){
-   row=document.createElement('div');
-   row.className='print-row';
-   wall.append(row);
-   remaining=3;
-  }
-  tile.style.setProperty('--ratio',String(w.width/w.height));
-  row.append(tile);remaining--;
- }else wall.append(tile);
+ tile.className='tile';
+ if(i>=opening){img.loading='lazy';img.decoding='async'}
+ img.src=new URL(w.preview,root);img.width=w.width;img.height=w.height;img.style.viewTransitionName='art-'+i;
+ tile.style.setProperty('--ratio',String(ratio(w)));
  tile.append(img);tile.onclick=()=>openWork(i);return tile;
 });
+function arrangeWall(){
+ const focus=wall.contains(document.activeElement)?document.activeElement:null;
+ const fragment=document.createDocumentFragment();
+ fragment.append(...tiles.slice(0,opening));
+ const count=tiles.length-opening;
+ // With an odd number, let the narrowest compatible trio share a row.
+ // Every index before it must be part of a pair.
+ let trio=-1;
+ if(narrow.matches && count%2===1){
+  let smallest=Infinity;
+  for(let start=opening;start+2<tiles.length;start+=2){
+   const total=ratio(works[start])+ratio(works[start+1])+ratio(works[start+2]);
+   if(total<smallest){trio=start;smallest=total}
+  }
+ }
+ for(let start=opening;start<tiles.length;){
+  const row=document.createElement('div');
+  row.className='print-row';
+  const length=narrow.matches?(start===trio?3:2):(tiles.length-start===4?2:3);
+  row.append(...tiles.slice(start,start+length));
+  fragment.append(row);
+  start+=length;
+ }
+ wall.replaceChildren(fragment);
+ if(focus)focus.focus({preventScroll:true});
+}
+arrangeWall();
+narrow.addEventListener('change',arrangeWall);
 function resetCopy(){clearTimeout(copyTimer);copy.querySelector('span').textContent=language()==='zh'?(mode==='exact'?'复制完整指令':'复制提示词'):(mode==='exact'?'Copy full command':'Copy prompt')}
 function render(){
  const w=works[current],zh=language()==='zh',url=new URL(w.image,root).href;
