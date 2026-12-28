@@ -42,3 +42,8 @@ body.print-gallery:not(.viewing) .reader .wall{margin-top:26px;--w:min(88vw,calc
 @media(max-width:700px) {
  body.print-gallery:not(.viewing) .reader.exhibit {padding-top:18px}
 }
+
+/* Keep the toolbar within the viewport during orientation changes. */
+body.print-gallery .dem-site-header :is(.dem-header-layout,.dem-nav) {
+ transition-property:color,background-color,border-color!important;
+}
