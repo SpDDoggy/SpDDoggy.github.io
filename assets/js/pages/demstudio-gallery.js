@@ -1,5 +1,5 @@
 import { initializeDisplayPreferences } from "../components/display-preferences.js?v=20261227-4";
-import { works } from "../data/demstudio-gallery.js?v=20261227-4";
+import { works } from "../data/demstudio-gallery.js?v=20261228-27";
 initializeDisplayPreferences();
 const jobs={
   "summit": {
@@ -999,6 +999,14 @@ const name=w=>language()==='en'?w.titleEn:w.title;
 function promptFor(w){
  const zh=language()==='zh',sz=w.width+' × '+w.height;
  if(mode==='exact'){
+ if(w.dem){
+  if(!jobs[w.id])return '';
+  const edge=Math.max(w.width,w.height);
+  const text=zh?
+   '在 DEMStudio 0.4.0 制图原型 MCP 新会话中，确认支持 source-rgb。使用 Copernicus GLO-30 原始瓦片 '+w.dem+'，把下方 JSON 的 source 文件名替换为该瓦片的本机绝对路径，保留原始裁区。缺少原始数据时先报告缺项。调用 figure_edit，再以 doc='+w.id+'、返回的 rev 和 edge='+edge+' 调用 figure_export，使用 figure_save 将 PNG 另存为新文件。核对尺寸 '+sz+'。':
+   'Start a fresh DEMStudio 0.4.0 figure MCP session with source-rgb support. Use the original Copernicus GLO-30 tile '+w.dem+'. Replace the source filename in the JSON with the absolute local path to this tile. Keep the crop. Report missing data before proceeding. Send the JSON to figure_edit. Call figure_export with doc='+w.id+', the returned rev and edge='+edge+'. Use figure_save to write a new PNG. Check its dimensions: '+sz+'.';
+  return text+'\n\n'+JSON.stringify(jobs[w.id],null,2);
+ }
  const part=zh?'在新的 DEMStudio 制图原型 MCP 会话中，用 figure_context 核对已登记数据源和字体。将下方 JSON 原样作为 figure_edit 参数。再调用 figure_export，doc 取 '+w.id+'，rev 取编辑回执，edge 为 3000，delivery 为 full。检查 issues 为空，保存返回的 PNG，尺寸应为 '+sz+'。若缺少原始资源，先报告缺项，不替换数据。':'Start a fresh DEMStudio figure prototype MCP session. Check registered sources and fonts with figure_context. Send the JSON below unchanged to figure_edit. Call figure_export with doc '+w.id+', returned rev, edge 3000 and delivery full. Check for empty issues and save the returned PNG at '+sz+'. Report missing assets instead of substituting them.';
  return part+'\n\n'+JSON.stringify(jobs[w.id],null,2);
  }
@@ -1007,10 +1015,43 @@ function promptFor(w){
 }
 const wall=$('.wall'),stage=$('.stage'),canvas=$('.canvas'),promptBox=$('.prompt'),back=$('.return'),copy=$('.copy'),digits=i=>String(i).padStart(2,'0');
 let scrollOrigin=0,origin=0,copyTimer,transition;
+const pending=new Map();
+function readRecipe(w){
+ if(pending.has(w.id))return;
+ const url=new URL('prints/'+w.id+'.json',root);
+ const request=fetch(url).then(response=>{
+  if(!response.ok)throw Error('Missing recipe');
+  return response.json();
+ }).then(job=>{
+  if(job.doc!==w.id||!Array.isArray(job.ops))throw Error('Invalid recipe');
+  jobs[w.id]=job;
+  if(works[current]===w&&mode==='exact')render();
+ }).catch(()=>{
+  if(works[current]===w&&mode==='exact'){
+   const retry=document.createElement('button');
+   retry.textContent=language()==='zh'?'重试':'Retry';
+   retry.onclick=()=>render();
+   promptBox.replaceChildren(retry);
+  }
+ }).finally(()=>pending.delete(w.id));
+ pending.set(w.id,request);
+}
+let row,remaining=0;
 const tiles=works.map((w,i)=>{
  const tile=document.createElement('button'),img=new Image();
- tile.className='tile';img.src=new URL(w.preview,root);img.width=w.width;img.height=w.height;img.style.viewTransitionName='art-'+i;
- tile.append(img);wall.append(tile);tile.onclick=()=>openWork(i);return tile;
+ tile.className='tile';if(w.dem)img.loading='lazy';img.src=new URL(w.preview,root);img.width=w.width;img.height=w.height;img.style.viewTransitionName='art-'+i;
+ if(w.dem){
+  img.decoding='async';
+  if(!remaining){
+   row=document.createElement('div');
+   row.className='print-row';
+   wall.append(row);
+   remaining=3;
+  }
+  tile.style.setProperty('--ratio',String(w.width/w.height));
+  row.append(tile);remaining--;
+ }else wall.append(tile);
+ tile.append(img);tile.onclick=()=>openWork(i);return tile;
 });
 function resetCopy(){clearTimeout(copyTimer);copy.querySelector('span').textContent=language()==='zh'?(mode==='exact'?'复制完整指令':'复制提示词'):(mode==='exact'?'Copy full command':'Copy prompt')}
 function render(){
@@ -1022,14 +1063,17 @@ function render(){
  $('.meta').textContent=w.width+' × '+w.height+'　·　'+w.source;
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  $('.engine').textContent=mode==='desktop'?(zh?'0.3.0 MCP · 近似效果':'0.3.0 MCP · Approximation'):(zh?'制图原型 MCP':'Figure prototype MCP');
- promptBox.textContent=promptFor(w);promptBox.scrollTop=0;resetCopy();
+ const loading=mode==='exact'&&w.dem&&!jobs[w.id];
+ copy.disabled=!!loading;
+ promptBox.textContent=loading?'…':promptFor(w);promptBox.scrollTop=0;resetCopy();
+ if(loading)readRecipe(w);
  $('.number').textContent=digits(current+1)+'　/　'+digits(works.length);
  const big=canvas.querySelector('img');if(big)big.alt=name(w);
  if(dialog.open){photo.src=url;photo.alt=name(w);$('.viewer-info strong').textContent=name(w);$('.viewer-info a').href=url;$('.count').textContent=$('.number').textContent;$('.by').textContent=zh?w.author:w.authorEn}
 }
 function moveImage(i){
  if(canvas.firstChild)tiles[current].append(canvas.firstChild);
- current=i;canvas.append(tiles[i].firstChild);render()
+ current=i;const img=tiles[i].firstChild;img.loading='eager';canvas.append(img);render()
 }
 function animate(fn,closing=false){
  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){fn();return}

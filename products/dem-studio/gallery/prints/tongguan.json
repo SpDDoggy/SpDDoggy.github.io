@@ -1,0 +1,231 @@
+{
+  "doc": "tongguan",
+  "base": 0,
+  "page": {
+    "size": [
+      998,
+      1100
+    ],
+    "paper": "#f3c678"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "bend",
+        "kind": "graph",
+        "box": [
+          0,
+          0,
+          998,
+          1100
+        ],
+        "source": "Copernicus_DSM_COG_10_N34_00_E110_00_DEM.tif",
+        "crop": [
+          0.13472222222222222,
+          0.2375,
+          0.3055555555555556,
+          0.2777777777777778
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "azimuth": 312,
+            "altitude": 31,
+            "samples": 48,
+            "penumbra": 50,
+            "lift": 2.2
+          },
+          {
+            "id": "grain",
+            "op": "calc",
+            "value": "noise(1520,13)-0.5"
+          },
+          {
+            "id": "land",
+            "op": "calc",
+            "value": "smooth(338.6,341,z)"
+          },
+          {
+            "id": "hi",
+            "op": "calc",
+            "value": "smooth(340,600,z)"
+          },
+          {
+            "id": "dst",
+            "op": "calc",
+            "value": "distance(z>340)"
+          },
+          {
+            "id": "silk",
+            "op": "calc",
+            "value": "smooth(0.81,1,cos(1.22*dst)) * exp(-dst/42)"
+          },
+          {
+            "id": "jade",
+            "op": "paint",
+            "value": "sun_luma*1.22+0.13*hi+0.078*grain+noise(6,45)*0.07-0.22",
+            "ramp": [
+              [
+                0,
+                "#061124"
+              ],
+              [
+                0.25,
+                "#0c2339"
+              ],
+              [
+                0.48,
+                "#103855"
+              ],
+              [
+                0.62,
+                "#136064"
+              ],
+              [
+                0.78,
+                "#62a699"
+              ],
+              [
+                1,
+                "#f1e8be"
+              ]
+            ]
+          },
+          {
+            "id": "gilt",
+            "op": "paint",
+            "value": "z+0.62*grain+0.33*noise(17,21)+0.35*noise(106,24)",
+            "ramp": [
+              [
+                320,
+                "#94261e"
+              ],
+              [
+                325.6,
+                "#b72512"
+              ],
+              [
+                326.6,
+                "#df4515"
+              ],
+              [
+                327.7,
+                "#f19031"
+              ],
+              [
+                329,
+                "#f7bb57"
+              ],
+              [
+                331,
+                "#f2cb77"
+              ],
+              [
+                337,
+                "#ffe8af"
+              ],
+              [
+                340,
+                "#f2b74d"
+              ]
+            ]
+          },
+          {
+            "id": "hair",
+            "op": "paint",
+            "color": "#ffeac1"
+          },
+          {
+            "id": "foil",
+            "op": "blend",
+            "base": "gilt",
+            "over": "hair",
+            "mode": "normal",
+            "mask": "0.58*silk"
+          },
+          {
+            "id": "result",
+            "op": "blend",
+            "base": "foil",
+            "over": "jade",
+            "mode": "normal",
+            "mask": "land"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "name0",
+        "kind": "text",
+        "at": [
+          130,
+          119
+        ],
+        "text": "河",
+        "face": "song",
+        "size": 54,
+        "align": "center",
+        "fill": "#111f30"
+      }
+    },
+    {
+      "add": {
+        "id": "name1",
+        "kind": "text",
+        "at": [
+          130,
+          181
+        ],
+        "text": "束",
+        "face": "song",
+        "size": 54,
+        "align": "center",
+        "fill": "#111f30"
+      }
+    },
+    {
+      "add": {
+        "id": "name2",
+        "kind": "text",
+        "at": [
+          130,
+          243
+        ],
+        "text": "潼",
+        "face": "song",
+        "size": 54,
+        "align": "center",
+        "fill": "#111f30"
+      }
+    },
+    {
+      "add": {
+        "id": "name3",
+        "kind": "text",
+        "at": [
+          130,
+          305
+        ],
+        "text": "關",
+        "face": "song",
+        "size": 54,
+        "align": "center",
+        "fill": "#111f30"
+      }
+    },
+    {
+      "add": {
+        "id": "seal",
+        "kind": "dot",
+        "at": [
+          130,
+          345
+        ],
+        "radius": 9,
+        "fill": "#b52c17"
+      }
+    }
+  ]
+}

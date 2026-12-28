@@ -1,0 +1,231 @@
+{
+  "doc": "qinling-folds",
+  "base": 0,
+  "page": {
+    "size": [
+      1000,
+      810
+    ],
+    "paper": "#fff1d4"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "map",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N34_00_E109_00_DEM.tif",
+        "box": [
+          0,
+          0,
+          1000,
+          810
+        ],
+        "crop": [
+          0.6666666666666666,
+          0.37777777777777777,
+          0.3333333333333333,
+          0.2222222222222222
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "samples": 40,
+            "lift": 1.28,
+            "azimuth": 304,
+            "altitude": 35,
+            "penumbra": 50
+          },
+          {
+            "id": "grain",
+            "op": "calc",
+            "value": "noise(750,76)-0.5"
+          },
+          {
+            "id": "crease",
+            "op": "calc",
+            "value": "smooth(493,507,z)"
+          },
+          {
+            "id": "tone",
+            "op": "calc",
+            "value": "0.91*sun_luma+0.16*height+0.067*grain"
+          },
+          {
+            "id": "plane",
+            "op": "calc",
+            "value": "0.22*sun_luma+0.55*smooth(326,368,z)+0.15*smooth(368,480,z)+0.075*grain"
+          },
+          {
+            "id": "plain",
+            "op": "paint",
+            "value": "plane",
+            "ramp": [
+              [
+                0,
+                "#d98883"
+              ],
+              [
+                0.32,
+                "#f0ad9f"
+              ],
+              [
+                0.51,
+                "#ffd5ba"
+              ],
+              [
+                0.75,
+                "#fff1d4"
+              ],
+              [
+                1,
+                "#ffefd5"
+              ]
+            ]
+          },
+          {
+            "id": "hills",
+            "op": "paint",
+            "value": "tone",
+            "ramp": [
+              [
+                0,
+                "#041c19"
+              ],
+              [
+                0.24,
+                "#093031"
+              ],
+              [
+                0.48,
+                "#115449"
+              ],
+              [
+                0.65,
+                "#368773"
+              ],
+              [
+                0.81,
+                "#8ebc91"
+              ],
+              [
+                1,
+                "#ecf4bc"
+              ]
+            ]
+          },
+          {
+            "id": "terrain",
+            "op": "blend",
+            "base": "plain",
+            "over": "hills",
+            "mask": "crease"
+          },
+          {
+            "id": "hatch",
+            "op": "calc",
+            "value": "smooth(0.74,1,cos(1380*(x+0.46*y)+0.4*noise(31,41)))"
+          },
+          {
+            "id": "knife",
+            "op": "paint",
+            "color": "#98cd96",
+            "alpha": "0.28*hatch*crease*(1-smooth(0.24,0.54,tone))"
+          },
+          {
+            "id": "wood",
+            "op": "blend",
+            "base": "terrain",
+            "over": "knife"
+          },
+          {
+            "id": "still",
+            "op": "calc",
+            "value": "abs(sample(z,0.83,0)-z)+abs(sample(z,-0.83,0)-z)+abs(sample(z,0,0.83)-z)+abs(sample(z,0,-0.83)-z)"
+          },
+          {
+            "id": "water",
+            "op": "calc",
+            "value": "(1-smooth(0.035,0.155,still))*(1-smooth(337,340,z))"
+          },
+          {
+            "id": "river",
+            "op": "paint",
+            "color": "#b82a3e",
+            "alpha": "smooth(0.195,0.48,blur(water,1.6))"
+          },
+          {
+            "id": "printmap",
+            "op": "blend",
+            "base": "wood",
+            "over": "river"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "head",
+        "kind": "text",
+        "at": [
+          49,
+          291
+        ],
+        "text": "北舒南皱",
+        "size": 57,
+        "face": "song",
+        "fill": "#153532",
+        "align": "left",
+        "track": 9
+      }
+    },
+    {
+      "add": {
+        "id": "tag",
+        "kind": "text",
+        "at": [
+          53,
+          328
+        ],
+        "text": "陕 西   ·   渭 南",
+        "size": 16,
+        "face": "song",
+        "fill": "#91353c",
+        "align": "left",
+        "track": 3
+      }
+    },
+    {
+      "add": {
+        "id": "n",
+        "kind": "text",
+        "at": [
+          950,
+          53
+        ],
+        "text": "渭河平原   0.57°",
+        "size": 20,
+        "face": "hei",
+        "fill": "#501e26",
+        "align": "right",
+        "track": 2
+      }
+    },
+    {
+      "add": {
+        "id": "s",
+        "kind": "text",
+        "at": [
+          50,
+          773
+        ],
+        "text": "秦岭北麓   30.75°",
+        "size": 20,
+        "face": "hei",
+        "fill": "#fff0c9",
+        "align": "left",
+        "track": 2
+      }
+    }
+  ]
+}

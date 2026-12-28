@@ -1,0 +1,282 @@
+{
+  "doc": "river-echo",
+  "base": 0,
+  "page": {
+    "size": [
+      848,
+      1000
+    ],
+    "paper": "#120e22"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "landscape",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N29_00_E112_00_DEM.tif",
+        "box": [
+          0,
+          0,
+          848,
+          1000
+        ],
+        "crop": [
+          0.5188888888888888,
+          0.12194444444444444,
+          0.12,
+          0.12277777777777778
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "azimuth": 288,
+            "altitude": 29,
+            "samples": 48,
+            "penumbra": 50,
+            "lift": 8
+          },
+          {
+            "id": "grain",
+            "op": "calc",
+            "value": "noise(1600,20)-0.5"
+          },
+          {
+            "id": "ground",
+            "op": "calc",
+            "value": "0.74*sun_luma+0.24*(z-31)/6+0.085*grain+0.07*noise(5,71)"
+          },
+          {
+            "id": "land",
+            "op": "paint",
+            "value": "ground",
+            "ramp": [
+              [
+                0,
+                "#120e22"
+              ],
+              [
+                0.22,
+                "#1a142c"
+              ],
+              [
+                0.44,
+                "#241e3b"
+              ],
+              [
+                0.65,
+                "#362b50"
+              ],
+              [
+                0.94,
+                "#504463"
+              ],
+              [
+                1.5,
+                "#6f647a"
+              ]
+            ]
+          },
+          {
+            "id": "old",
+            "op": "calc",
+            "value": "smooth(0.35,0.68,blur(abs(z-29.5)<0.002,2.1))*smooth(0.13,0.16,x)*(1-smooth(0.809,0.814,x))*(1-smooth(0.735,0.75,y))"
+          },
+          {
+            "id": "new",
+            "op": "calc",
+            "value": "smooth(0.3,0.67,blur(1-smooth(25.6,26.4,z),1))"
+          },
+          {
+            "id": "halo",
+            "op": "calc",
+            "value": "blur(old,27)"
+          },
+          {
+            "id": "rings",
+            "op": "calc",
+            "value": "blur(old,23)+0.46*blur(old,8)"
+          },
+          {
+            "id": "echo",
+            "op": "calc",
+            "value": "(1-smooth(0.005,0.066,abs(fract(5.7*rings)-0.5)))*smooth(0,0.08,rings)"
+          },
+          {
+            "id": "rose",
+            "op": "paint",
+            "color": "#e7b4ff"
+          },
+          {
+            "id": "aura",
+            "op": "blend",
+            "base": "land",
+            "over": "rose",
+            "mask": "0.39*halo+0.26*echo"
+          },
+          {
+            "id": "silver",
+            "op": "calc",
+            "value": "blur(new,15)"
+          },
+          {
+            "id": "silk",
+            "op": "paint",
+            "color": "#ebf4ff"
+          },
+          {
+            "id": "wash",
+            "op": "blend",
+            "base": "aura",
+            "over": "silk",
+            "mask": "silver*0.36"
+          },
+          {
+            "id": "pool",
+            "op": "calc",
+            "value": "blur(old,8)"
+          },
+          {
+            "id": "bow",
+            "op": "paint",
+            "value": "1.2-pool+0.45*y+grain*0.13+noise(9,81)*0.12",
+            "ramp": [
+              [
+                0,
+                "#7b51bc"
+              ],
+              [
+                0.42,
+                "#a778ed"
+              ],
+              [
+                0.64,
+                "#d7adff"
+              ],
+              [
+                0.9,
+                "#ffe8fd"
+              ],
+              [
+                1.1,
+                "#fff5e1"
+              ]
+            ]
+          },
+          {
+            "id": "oxbow",
+            "op": "blend",
+            "base": "wash",
+            "over": "bow",
+            "mask": "old"
+          },
+          {
+            "id": "stream",
+            "op": "paint",
+            "value": "1-silver+grain*0.055+noise(10,51)*0.09",
+            "ramp": [
+              [
+                0,
+                "#a8bbdd"
+              ],
+              [
+                0.45,
+                "#d3e5fa"
+              ],
+              [
+                0.59,
+                "#fffff2"
+              ],
+              [
+                1,
+                "#ffffff"
+              ]
+            ]
+          },
+          {
+            "id": "allwater",
+            "op": "blend",
+            "base": "oxbow",
+            "over": "stream",
+            "mask": "new"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "t0",
+        "kind": "text",
+        "at": [
+          419,
+          361
+        ],
+        "text": "天",
+        "size": 43,
+        "fill": "#fff1fb",
+        "face": "song",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "t1",
+        "kind": "text",
+        "at": [
+          419,
+          412
+        ],
+        "text": "鹅",
+        "size": 43,
+        "fill": "#fff1fb",
+        "face": "song",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "t2",
+        "kind": "text",
+        "at": [
+          419,
+          463
+        ],
+        "text": "洲",
+        "size": 43,
+        "fill": "#fff1fb",
+        "face": "song",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "cut",
+        "kind": "text",
+        "at": [
+          412,
+          508
+        ],
+        "text": "1972",
+        "size": 21,
+        "fill": "#ebcaff",
+        "face": "song",
+        "track": 5
+      }
+    },
+    {
+      "add": {
+        "id": "name",
+        "kind": "text",
+        "at": [
+          185,
+          770
+        ],
+        "text": "长江",
+        "size": 24,
+        "fill": "#ecf5ff",
+        "face": "song",
+        "track": 26
+      }
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "doc": "sea-wall",
+  "base": 0,
+  "page": {
+    "size": [
+      1200,
+      862
+    ],
+    "paper": "#fff9e9"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "cliff",
+        "kind": "graph",
+        "box": [
+          0,
+          0,
+          1200,
+          862
+        ],
+        "source": "Copernicus_DSM_COG_10_N24_00_E121_00_DEM.tif",
+        "crop": [
+          0.625,
+          0.7180555555555556,
+          0.17583333333333334,
+          0.11527777777777778
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "samples": 64,
+            "penumbra": 50,
+            "lift": 1.06,
+            "azimuth": 358,
+            "altitude": 32
+          },
+          {
+            "id": "grain",
+            "op": "calc",
+            "value": "noise(1760,27)-0.5"
+          },
+          {
+            "id": "light",
+            "op": "calc",
+            "value": "norm(sun_luma)*0.75+height*0.10+0.084*grain"
+          },
+          {
+            "id": "block",
+            "op": "calc",
+            "value": "0.74*light+0.26*floor(light*6)/6"
+          },
+          {
+            "id": "rock",
+            "op": "paint",
+            "value": "block",
+            "ramp": [
+              [
+                0,
+                "#142746"
+              ],
+              [
+                0.19,
+                "#3f5271"
+              ],
+              [
+                0.36,
+                "#9faeb3"
+              ],
+              [
+                0.51,
+                "#dbdcd3"
+              ],
+              [
+                0.64,
+                "#f3eee1"
+              ],
+              [
+                0.88,
+                "#fffbeb"
+              ]
+            ]
+          },
+          {
+            "id": "d",
+            "op": "calc",
+            "value": "distance(z>0.1)"
+          },
+          {
+            "id": "tide",
+            "op": "calc",
+            "value": "blur(d,3)+noise(60,10)*2+noise(250,15)*2"
+          },
+          {
+            "id": "rip",
+            "op": "calc",
+            "value": "0.5+0.5*cos(tide*0.798+noise(16,84)*4)"
+          },
+          {
+            "id": "surf",
+            "op": "calc",
+            "value": "(smooth(0.8,1,rip)*0.46+0.5*noise(460,92)+grain*0.3)*exp(-d/28)"
+          },
+          {
+            "id": "wash",
+            "op": "calc",
+            "value": "0.69*exp(-d/61)+0.09*(1-y)+surf+0.04*grain+0.025*noise(3,48)"
+          },
+          {
+            "id": "sea",
+            "op": "paint",
+            "value": "wash",
+            "ramp": [
+              [
+                0,
+                "#081b55"
+              ],
+              [
+                0.15,
+                "#12348d"
+              ],
+              [
+                0.34,
+                "#135ebe"
+              ],
+              [
+                0.55,
+                "#239ad7"
+              ],
+              [
+                0.74,
+                "#72cfeb"
+              ],
+              [
+                0.95,
+                "#f9f6e7"
+              ]
+            ],
+            "alpha": "d>0"
+          },
+          {
+            "id": "coast",
+            "op": "blend",
+            "base": "rock",
+            "over": "sea"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "name",
+        "kind": "text",
+        "text": "山止于海",
+        "at": [
+          904,
+          618
+        ],
+        "align": "center",
+        "size": 71,
+        "fill": "#fff9e9",
+        "face": "song",
+        "track": 13
+      }
+    },
+    {
+      "add": {
+        "id": "place",
+        "kind": "text",
+        "text": "花莲   清水断崖",
+        "at": [
+          904,
+          680
+        ],
+        "align": "center",
+        "size": 21,
+        "fill": "#fff9e9",
+        "face": "song",
+        "track": 8
+      }
+    }
+  ]
+}

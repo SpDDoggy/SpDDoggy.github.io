@@ -7,3 +7,40 @@ https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contrib
 夜航　FathomDEM N00E115。色带按高程绘制，不表示可通航范围。
 伊斯基亚　FathomDEM N40E013。岛外线条为装饰线，不表示水深。
 烟岚　FathomDEM N00E115。同一地形的两个视角合成。
+
+话要小，道理要大　/　Terrain prints
+
+一角陆地，替远方做了一件小事 · A Light for Distant Shores　Copernicus GLO-30 · N21E120
+一叶漓江 · A Leaf of the Li River　Copernicus GLO-30 · N25E110
+一汪新雨，还留着昨天的形状 · Rain in an Old Crater　Copernicus GLO-30 · N25E121
+江的回声 · Echo of the Yangtze　Copernicus GLO-30 · N29E112
+一口三峰 · Three Peaks, One Crater　Copernicus GLO-30 · N25E121
+天鹅洲，一九七二 · Tian’e Zhou, 1972　Copernicus GLO-30 · N29E112
+平野到此 · Where the Plain Ends　Copernicus GLO-30 · N34E109
+山止于水 · Where Mountains Meet Water　Copernicus GLO-30 · N23E120
+一城两阶 · One City, Two Levels　Copernicus GLO-30 · N25E121
+一线之隔，千山入海 · Mountains into the Sea　Copernicus GLO-30 · N24E121
+北舒南皱 · Folds of the South　Copernicus GLO-30 · N34E109
+山止于海 · At the Ocean’s Edge　Copernicus GLO-30 · N24E121
+山成屿 · A Mountain Becomes an Island　Copernicus GLO-30 · N25E121
+渡 · The Crossing　Copernicus GLO-30 · N29E102
+盐月 · Salt Moon　Copernicus GLO-30 · N42E089
+石纹 · Grain of Stone　Copernicus GLO-30 · N30E118
+江阶 · River Steps　Copernicus GLO-30 · N30E111
+一脊三峰 · One Ridge, Three Peaks　Copernicus GLO-30 · N33E107
+山门 · Mountain Gate　Copernicus GLO-30 · N24E110
+一线过吼门 · Across Houmen　Copernicus GLO-30 · N23E119
+河束潼關 · The Narrows of Tongguan　Copernicus GLO-30 · N34E110
+穿山 · Through the Range　Copernicus GLO-30 · N23E121
+缝海 · Stitching the Sea　Copernicus GLO-30 · N25E119
+洲上春 · Spring on the Shoals　Copernicus GLO-30 · N29E094
+潮去山留 · After the Tide　Copernicus GLO-30 · N30E121
+留金 · Gold in the Basin　Copernicus GLO-30 · N43E088
+闼门 · The Narrow Gate　Copernicus GLO-30 · N42E128
+
+Copernicus GLO-30 · https://registry.opendata.aws/copernicus-dem/
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.
+
+《一角陆地，替远方做了一件小事》灯质参考航港局《灯标列表》P4602。光束及船影为艺术表现。
+《一叶漓江》的水系由地形推算。水岸、河宽与色带为制图表达，不用于测量或导航。
+Beacon characteristic from the Maritime and Port Bureau light list, P4602. The beam and boat are illustrative. Drainage in A Leaf of the Li River is derived from terrain. These prints are not for navigation.

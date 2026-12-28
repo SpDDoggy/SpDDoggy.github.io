@@ -1,0 +1,337 @@
+{
+  "doc": "spring-shoals",
+  "base": 0,
+  "page": {
+    "size": [
+      800,
+      1000
+    ],
+    "paper": "#091828"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "valley",
+        "kind": "graph",
+        "box": [
+          0,
+          0,
+          800,
+          1000
+        ],
+        "source": "Copernicus_DSM_COG_10_N29_00_E094_00_DEM.tif",
+        "crop": [
+          0.34444444444444444,
+          0.4083333333333333,
+          0.25555555555555554,
+          0.2777777777777778
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "samples": 48,
+            "lift": 1.1,
+            "azimuth": 317,
+            "altitude": 37,
+            "penumbra": 50
+          },
+          {
+            "id": "dist",
+            "op": "calc",
+            "value": "sqrt((x-.53)*(x-.53)*.64+(y-.50)*(y-.50))"
+          },
+          {
+            "id": "light",
+            "op": "calc",
+            "value": "sun_luma*.98+height*.09+(noise(530,42)-.5)*.085"
+          },
+          {
+            "id": "night",
+            "op": "paint",
+            "value": "light",
+            "ramp": [
+              [
+                0,
+                "#050d19"
+              ],
+              [
+                0.33,
+                "#091828"
+              ],
+              [
+                0.54,
+                "#102938"
+              ],
+              [
+                0.69,
+                "#204352"
+              ],
+              [
+                0.83,
+                "#50757c"
+              ],
+              [
+                1,
+                "#c3c8aa"
+              ]
+            ]
+          },
+          {
+            "id": "day",
+            "op": "paint",
+            "value": "light+.12*(.58-y)",
+            "ramp": [
+              [
+                0,
+                "#4f111d"
+              ],
+              [
+                0.32,
+                "#92262a"
+              ],
+              [
+                0.56,
+                "#d63e28"
+              ],
+              [
+                0.78,
+                "#fa692d"
+              ],
+              [
+                1,
+                "#ffbf67"
+              ]
+            ]
+          },
+          {
+            "id": "sky",
+            "op": "blend",
+            "base": "night",
+            "over": "day",
+            "mask": "1-smooth(.288,.289,dist)"
+          },
+          {
+            "id": "low",
+            "op": "calc",
+            "value": "z-2917.5-max(0,y-.5)*6-max(0,.55-y)*71*smooth(.31,.43,1-x)"
+          },
+          {
+            "id": "silk",
+            "op": "calc",
+            "value": "noise(1100,25)*.48+noise(89,17)*.32+noise(26,45)*.20"
+          },
+          {
+            "id": "sand",
+            "op": "paint",
+            "value": "low+(silk-.50)*1.1",
+            "ramp": [
+              [
+                -0.7,
+                "#288f8d"
+              ],
+              [
+                0,
+                "#40b7aa"
+              ],
+              [
+                0.7,
+                "#5ccab9"
+              ],
+              [
+                1.7,
+                "#ace4c9"
+              ],
+              [
+                3,
+                "#fff0bc"
+              ],
+              [
+                6,
+                "#efc974"
+              ],
+              [
+                12,
+                "#b68844"
+              ],
+              [
+                28,
+                "#cfa569"
+              ],
+              [
+                49,
+                "#f6ce7c"
+              ]
+            ]
+          },
+          {
+            "id": "weave",
+            "op": "paint",
+            "color": "#114960"
+          },
+          {
+            "id": "bed",
+            "op": "blend",
+            "base": "sand",
+            "over": "weave",
+            "mask": "(1-smooth(.3,1.5,low))*(.25*(1-silk)+.12)"
+          },
+          {
+            "id": "ground",
+            "op": "blend",
+            "base": "sky",
+            "over": "bed",
+            "mask": "1-smooth(24,67,low)"
+          },
+          {
+            "id": "thread",
+            "op": "paint",
+            "color": "#ffdd84"
+          },
+          {
+            "id": "final",
+            "op": "blend",
+            "base": "ground",
+            "over": "thread",
+            "mask": "max((1-smooth(.0002,.0008,abs(dist-.300)))*.85,(1-smooth(.01,.054,abs(fract(z/100)-.5)))*(.14+.52*(1-smooth(3040,3440,z)))*smooth(2950,3010,z))"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "letter1",
+        "kind": "text",
+        "at": [
+          103,
+          112
+        ],
+        "text": "洲",
+        "align": "center",
+        "size": 56,
+        "face": "song",
+        "fill": "#fff0c4"
+      }
+    },
+    {
+      "add": {
+        "id": "letter2",
+        "kind": "text",
+        "at": [
+          103,
+          178
+        ],
+        "text": "上",
+        "align": "center",
+        "size": 56,
+        "face": "song",
+        "fill": "#fff0c4"
+      }
+    },
+    {
+      "add": {
+        "id": "letter3",
+        "kind": "text",
+        "at": [
+          103,
+          244
+        ],
+        "text": "春",
+        "align": "center",
+        "size": 56,
+        "face": "song",
+        "fill": "#fff0c4"
+      }
+    },
+    {
+      "add": {
+        "id": "letter4",
+        "kind": "text",
+        "at": [
+          54,
+          81
+        ],
+        "text": "林",
+        "align": "center",
+        "size": 14,
+        "face": "song",
+        "fill": "#ffd27d"
+      }
+    },
+    {
+      "add": {
+        "id": "letter5",
+        "kind": "text",
+        "at": [
+          54,
+          102
+        ],
+        "text": "芝",
+        "align": "center",
+        "size": 14,
+        "face": "song",
+        "fill": "#ffd27d"
+      }
+    },
+    {
+      "add": {
+        "id": "letter6",
+        "kind": "text",
+        "at": [
+          54,
+          123
+        ],
+        "text": "雅",
+        "align": "center",
+        "size": 14,
+        "face": "song",
+        "fill": "#ffd27d"
+      }
+    },
+    {
+      "add": {
+        "id": "letter7",
+        "kind": "text",
+        "at": [
+          54,
+          144
+        ],
+        "text": "尼",
+        "align": "center",
+        "size": 14,
+        "face": "song",
+        "fill": "#ffd27d"
+      }
+    },
+    {
+      "add": {
+        "id": "letter8",
+        "kind": "text",
+        "at": [
+          54,
+          165
+        ],
+        "text": "湿",
+        "align": "center",
+        "size": 14,
+        "face": "song",
+        "fill": "#ffd27d"
+      }
+    },
+    {
+      "add": {
+        "id": "letter9",
+        "kind": "text",
+        "at": [
+          54,
+          186
+        ],
+        "text": "地",
+        "align": "center",
+        "size": 14,
+        "face": "song",
+        "fill": "#ffd27d"
+      }
+    }
+  ]
+}

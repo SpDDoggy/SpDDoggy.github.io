@@ -1,0 +1,301 @@
+{
+  "doc": "held-gold",
+  "base": 0,
+  "page": {
+    "size": [
+      800,
+      1000
+    ],
+    "paper": "#071735"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "map",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N43_00_E088_00_DEM.tif",
+        "crop": [
+          0.08888888888888889,
+          0.07777777777777778,
+          0.07777777777777778,
+          0.07
+        ],
+        "box": [
+          0,
+          0,
+          800,
+          1000
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "samples": 48,
+            "lift": 1.1,
+            "azimuth": 305,
+            "altitude": 36,
+            "penumbra": 50
+          },
+          {
+            "id": "lake",
+            "op": "calc",
+            "value": "(1-smooth(0.12,1.7,abs(z-1908.5)))*smooth(0.30,0.34,y)*smooth(0.37,0.40,x)"
+          },
+          {
+            "id": "shore",
+            "op": "calc",
+            "value": "blur(lake,2.8)"
+          },
+          {
+            "id": "grain",
+            "op": "calc",
+            "value": "noise(675,33)-0.5"
+          },
+          {
+            "id": "veil",
+            "op": "calc",
+            "value": "smooth(0.07,0.5,x+y*0.58)*smooth(0.04,0.46,x+1-y)"
+          },
+          {
+            "id": "tint",
+            "op": "calc",
+            "value": "0.92*blur(sun_luma,1.35)+0.17*height+0.10*(sun_luma-blur(sun_luma,12))+grain*0.051-0.13-0.29*(1-veil)"
+          },
+          {
+            "id": "rock",
+            "op": "paint",
+            "value": "tint",
+            "ramp": [
+              [
+                0,
+                "#040d23"
+              ],
+              [
+                0.24,
+                "#081535"
+              ],
+              [
+                0.43,
+                "#122d58"
+              ],
+              [
+                0.6,
+                "#2c5685"
+              ],
+              [
+                0.75,
+                "#6995b1"
+              ],
+              [
+                0.93,
+                "#d7dfdc"
+              ]
+            ]
+          },
+          {
+            "id": "etch",
+            "op": "calc",
+            "value": "1-smooth(0.015,0.074,abs(fract(z/40+0.5)-0.5))"
+          },
+          {
+            "id": "foil",
+            "op": "paint",
+            "color": "#d9edf1"
+          },
+          {
+            "id": "topo",
+            "op": "blend",
+            "base": "rock",
+            "over": "foil",
+            "mask": "etch*(0.09+0.17*sun_luma)*(0.28+0.72*veil)"
+          },
+          {
+            "id": "pool",
+            "op": "calc",
+            "value": "0.17+0.25*(noise(9,23)-0.5)+0.83*(1-y)+0.065*sin(1380*y+noise(13,22)*2)+0.17*grain+1.15*(1-shore)"
+          },
+          {
+            "id": "metal",
+            "op": "paint",
+            "value": "pool",
+            "ramp": [
+              [
+                0,
+                "#b8551f"
+              ],
+              [
+                0.39,
+                "#e79531"
+              ],
+              [
+                0.61,
+                "#ffd36e"
+              ],
+              [
+                0.85,
+                "#ffefbb"
+              ],
+              [
+                1,
+                "#fffce0"
+              ]
+            ]
+          },
+          {
+            "id": "jewel",
+            "op": "blend",
+            "base": "topo",
+            "over": "metal",
+            "mask": "smooth(0.22,0.73,shore)"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "txt1",
+        "kind": "text",
+        "at": [
+          54,
+          112
+        ],
+        "size": 73,
+        "fill": "#ffe2a0",
+        "face": "song",
+        "track": 0,
+        "text": "留"
+      }
+    },
+    {
+      "add": {
+        "id": "txt2",
+        "kind": "text",
+        "at": [
+          54,
+          196
+        ],
+        "size": 73,
+        "fill": "#ffe2a0",
+        "face": "song",
+        "track": 0,
+        "text": "金"
+      }
+    },
+    {
+      "add": {
+        "id": "txt3",
+        "kind": "text",
+        "at": [
+          144,
+          70
+        ],
+        "size": 17,
+        "fill": "#faf1d8",
+        "face": "song",
+        "track": 0,
+        "text": "天"
+      }
+    },
+    {
+      "add": {
+        "id": "txt4",
+        "kind": "text",
+        "at": [
+          144,
+          98
+        ],
+        "size": 17,
+        "fill": "#faf1d8",
+        "face": "song",
+        "track": 0,
+        "text": "山"
+      }
+    },
+    {
+      "add": {
+        "id": "txt5",
+        "kind": "text",
+        "at": [
+          144,
+          126
+        ],
+        "size": 17,
+        "fill": "#faf1d8",
+        "face": "song",
+        "track": 0,
+        "text": "天"
+      }
+    },
+    {
+      "add": {
+        "id": "txt6",
+        "kind": "text",
+        "at": [
+          144,
+          154
+        ],
+        "size": 17,
+        "fill": "#faf1d8",
+        "face": "song",
+        "track": 0,
+        "text": "池"
+      }
+    },
+    {
+      "add": {
+        "id": "txt7",
+        "kind": "text",
+        "at": [
+          57,
+          934
+        ],
+        "size": 12,
+        "fill": "#ffefcd",
+        "face": "hei",
+        "track": 0,
+        "text": "0"
+      }
+    },
+    {
+      "add": {
+        "id": "txt8",
+        "kind": "text",
+        "at": [
+          169,
+          934
+        ],
+        "size": 12,
+        "fill": "#ffefcd",
+        "face": "hei",
+        "track": 0,
+        "text": "1 km"
+      }
+    },
+    {
+      "add": {
+        "id": "bar",
+        "kind": "path",
+        "points": [
+          [
+            59,
+            943
+          ],
+          [
+            59,
+            947
+          ],
+          [
+            187,
+            947
+          ],
+          [
+            187,
+            943
+          ]
+        ],
+        "stroke": "#ffefcd",
+        "weight": 1.3
+      }
+    }
+  ]
+}

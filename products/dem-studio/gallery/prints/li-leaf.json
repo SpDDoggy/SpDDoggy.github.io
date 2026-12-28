@@ -1,0 +1,202 @@
+{
+  "doc": "li-leaf",
+  "base": 0,
+  "page": {
+    "size": [
+      1108,
+      1000
+    ],
+    "paper": "#faf7e7"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "forest",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N25_00_E110_00_DEM.tif",
+        "crop": [
+          0.3416666666666667,
+          0.05277777777777778,
+          0.2361111111111111,
+          0.19305555555555556
+        ],
+        "box": [
+          0,
+          0,
+          1108,
+          1000
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "lift": 1.65,
+            "azimuth": 308,
+            "altitude": 39,
+            "penumbra": 50,
+            "samples": 48
+          },
+          {
+            "id": "leaf",
+            "op": "calc",
+            "value": "blur(basin==164,1.3)"
+          },
+          {
+            "id": "grain",
+            "op": "calc",
+            "value": "noise(1600,40)-0.5"
+          },
+          {
+            "id": "light",
+            "op": "calc",
+            "value": "sun_luma+grain*0.068+0.4*(height-0.55)"
+          },
+          {
+            "id": "stone",
+            "op": "paint",
+            "value": "light",
+            "ramp": [
+              [
+                0,
+                "#032b28"
+              ],
+              [
+                0.23,
+                "#074036"
+              ],
+              [
+                0.36,
+                "#105d4d"
+              ],
+              [
+                0.49,
+                "#1d775a"
+              ],
+              [
+                0.64,
+                "#64a361"
+              ],
+              [
+                0.79,
+                "#b0c960"
+              ],
+              [
+                0.9,
+                "#d1d977"
+              ],
+              [
+                1.1,
+                "#fff6bf"
+              ]
+            ]
+          },
+          {
+            "id": "paper",
+            "op": "paint",
+            "value": "sun_luma+0.34*grain+0.055*noise(14,78)",
+            "ramp": [
+              [
+                0,
+                "#e0ddca"
+              ],
+              [
+                0.76,
+                "#f8f4e5"
+              ],
+              [
+                1,
+                "#fcf9eb"
+              ]
+            ]
+          },
+          {
+            "id": "stem",
+            "op": "calc",
+            "value": "smooth(3.5,9.7,log(flow))"
+          },
+          {
+            "id": "veins",
+            "op": "calc",
+            "value": "blur(stem,0.62)+blur(smooth(8.7,11,log(flow)),1.9)"
+          },
+          {
+            "id": "cream",
+            "op": "paint",
+            "color": "#ffffd6"
+          },
+          {
+            "id": "network",
+            "op": "blend",
+            "base": "stone",
+            "over": "cream",
+            "mask": "clip(veins*1.26,0,1)"
+          },
+          {
+            "id": "green",
+            "op": "paint",
+            "color": "#1c4b2f"
+          },
+          {
+            "id": "shade",
+            "op": "blend",
+            "base": "paper",
+            "over": "green",
+            "mask": "0.28*blur(sample(leaf,-4,-7),9)"
+          },
+          {
+            "id": "imprint",
+            "op": "blend",
+            "base": "shade",
+            "over": "network",
+            "mask": "smooth(0.28,0.7,leaf)"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "name",
+        "kind": "text",
+        "text": "一叶漓江",
+        "at": [
+          69,
+          153
+        ],
+        "size": 63,
+        "fill": "#103e30",
+        "face": "song",
+        "track": 5
+      }
+    },
+    {
+      "add": {
+        "id": "place",
+        "kind": "text",
+        "text": "广西兴安   猫儿山",
+        "at": [
+          75,
+          200
+        ],
+        "size": 19,
+        "fill": "#486449",
+        "face": "song",
+        "track": 4
+      }
+    },
+    {
+      "add": {
+        "id": "dest",
+        "kind": "text",
+        "text": "往桂林",
+        "at": [
+          846,
+          955
+        ],
+        "size": 23,
+        "fill": "#174e3e",
+        "face": "song",
+        "track": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "doc": "rain-bowl",
+  "base": 0,
+  "page": {
+    "size": [
+      1000,
+      1150
+    ],
+    "paper": "#f8f3e2"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "medal",
+        "kind": "graph",
+        "box": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "crop": [
+          0.49416666666666664,
+          0.8222222222222222,
+          0.011666666666666667,
+          0.010555555555555556
+        ],
+        "source": "Copernicus_DSM_COG_10_N25_00_E121_00_DEM.tif",
+        "steps": [
+          {
+            "id": "ray",
+            "op": "render",
+            "samples": 48,
+            "penumbra": 50,
+            "lift": 1.2,
+            "azimuth": 315,
+            "altitude": 45
+          },
+          {
+            "id": "dist",
+            "op": "calc",
+            "value": "sqrt((x-0.5)*(x-0.5)+(y-0.5)*(y-0.5))"
+          },
+          {
+            "id": "paper",
+            "op": "calc",
+            "value": "noise(871,22)-0.5"
+          },
+          {
+            "id": "h",
+            "op": "calc",
+            "value": "blur(z,5)"
+          },
+          {
+            "id": "stepz",
+            "op": "calc",
+            "value": "floor((h-830)/23)"
+          },
+          {
+            "id": "shade",
+            "op": "calc",
+            "value": "clip(blur(stepz,5)-stepz,0,1)+clip(sample(blur(stepz,2.8),-3,-6)-stepz,0,1)*0.5"
+          },
+          {
+            "id": "shine",
+            "op": "calc",
+            "value": "clip(stepz-sample(stepz,-1,-1.8),0,1)"
+          },
+          {
+            "id": "card",
+            "op": "paint",
+            "value": "stepz",
+            "ramp": [
+              [
+                -16,
+                "#ebe2a9"
+              ],
+              [
+                -10,
+                "#ced780"
+              ],
+              [
+                -6,
+                "#b5cb60"
+              ],
+              [
+                -4,
+                "#90b850"
+              ],
+              [
+                -2,
+                "#61a346"
+              ],
+              [
+                0,
+                "#328652"
+              ],
+              [
+                3,
+                "#12624d"
+              ],
+              [
+                6,
+                "#093939"
+              ]
+            ]
+          },
+          {
+            "id": "dark",
+            "op": "paint",
+            "color": "#0b3431"
+          },
+          {
+            "id": "lite",
+            "op": "paint",
+            "color": "#fff6d8"
+          },
+          {
+            "id": "mold",
+            "op": "blend",
+            "base": "card",
+            "over": "dark",
+            "mask": "clip(0.59*shade+(0.8-blur(ray_luma,8))*0.55+paper*0.06,0,1)",
+            "mode": "multiply"
+          },
+          {
+            "id": "rim",
+            "op": "blend",
+            "base": "mold",
+            "over": "lite",
+            "mask": "0.57*shine+max(0,blur(ray_luma,8)-0.7)*0.3+0.05*(paper+0.5)",
+            "mode": "screen"
+          },
+          {
+            "id": "delta",
+            "op": "calc",
+            "value": "sqrt((x-0.5)*(x-0.5)+(y-0.512)*(y-0.512))"
+          },
+          {
+            "id": "water",
+            "op": "paint",
+            "value": "h+paper*2",
+            "ramp": [
+              [
+                816,
+                "#3de6dd"
+              ],
+              [
+                825,
+                "#0fb2bc"
+              ],
+              [
+                831,
+                "#006483"
+              ]
+            ]
+          },
+          {
+            "id": "pond",
+            "op": "blend",
+            "base": "rim",
+            "over": "water",
+            "mask": "(1-smooth(825,826,h))*(1-smooth(0.07,0.083,delta))",
+            "mode": "normal"
+          },
+          {
+            "id": "white",
+            "op": "paint",
+            "color": "#fffcdb"
+          },
+          {
+            "id": "rings",
+            "op": "blend",
+            "base": "pond",
+            "over": "white",
+            "mask": "smooth(0.88,0.99,cos(delta*615))*(1-smooth(0.026,0.041,delta))",
+            "mode": "normal"
+          },
+          {
+            "id": "page",
+            "op": "paint",
+            "value": "paper*(1-smooth(0.475,0.5,y-0.5))-5*exp(-abs(dist-0.468)*72)*(0.5+y-0.5)",
+            "ramp": [
+              [
+                -5,
+                "#a79f86"
+              ],
+              [
+                -0.5,
+                "#f5f0de"
+              ],
+              [
+                0.5,
+                "#fbf6e7"
+              ]
+            ]
+          },
+          {
+            "id": "out",
+            "op": "blend",
+            "base": "page",
+            "over": "rings",
+            "mask": "1-smooth(0.461,0.462,dist)",
+            "mode": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "name",
+        "kind": "text",
+        "at": [
+          500,
+          1038
+        ],
+        "text": "向天池",
+        "size": 47,
+        "face": "song",
+        "fill": "#144b3b",
+        "track": 20,
+        "align": "center"
+      }
+    },
+    {
+      "add": {
+        "id": "verse",
+        "kind": "text",
+        "at": [
+          500,
+          1097
+        ],
+        "text": "火口承新雨",
+        "size": 22,
+        "face": "song",
+        "fill": "#66815b",
+        "track": 10,
+        "align": "center"
+      }
+    }
+  ]
+}

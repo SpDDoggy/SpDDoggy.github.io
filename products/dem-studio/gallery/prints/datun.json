@@ -1,0 +1,250 @@
+{
+  "doc": "datun",
+  "base": 0,
+  "page": {
+    "size": [
+      1400,
+      1081
+    ],
+    "paper": "#241034"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "relief",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N25_00_E121_00_DEM.tif",
+        "box": [
+          0,
+          0,
+          1400,
+          1081
+        ],
+        "crop": [
+          0.5055555555555555,
+          0.8155555555555556,
+          0.027777777777777776,
+          0.019444444444444445
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "lift": 1.35,
+            "penumbra": 50,
+            "samples": 48,
+            "azimuth": 315,
+            "altitude": 38
+          },
+          {
+            "id": "heat",
+            "op": "calc",
+            "value": "(z-440)/710+0.57*(blur(sun_luma,5)-0.66)-0.19*(1-smooth(0.06,0.3,x+y*0.4))+0.08*(noise(760,510)-0.5)"
+          },
+          {
+            "id": "stone",
+            "op": "paint",
+            "value": "heat",
+            "ramp": [
+              [
+                -0.1,
+                "#191033"
+              ],
+              [
+                0.13,
+                "#2C1456"
+              ],
+              [
+                0.31,
+                "#5E37A4"
+              ],
+              [
+                0.48,
+                "#9271CA"
+              ],
+              [
+                0.61,
+                "#B7B678"
+              ],
+              [
+                0.7,
+                "#D7E936"
+              ],
+              [
+                0.98,
+                "#FDFFAB"
+              ]
+            ]
+          },
+          {
+            "id": "silk",
+            "op": "vector",
+            "mode": "contour",
+            "field": "z",
+            "interval": 12,
+            "origin": 0,
+            "color": "#F3E7FF",
+            "width": 0.53,
+            "alpha": "0.36*(1-smooth(740,930,z))"
+          },
+          {
+            "id": "threads",
+            "op": "blend",
+            "base": "stone",
+            "over": "silk"
+          },
+          {
+            "id": "lower",
+            "op": "vector",
+            "mode": "contour",
+            "field": "z",
+            "levels": [
+              860
+            ],
+            "color": "#FFF597",
+            "width": 1.5
+          },
+          {
+            "id": "mid",
+            "op": "blend",
+            "base": "threads",
+            "over": "lower"
+          },
+          {
+            "id": "upper",
+            "op": "vector",
+            "mode": "contour",
+            "field": "z",
+            "levels": [
+              920
+            ],
+            "color": "#331750",
+            "width": 1.3
+          },
+          {
+            "id": "whole",
+            "op": "blend",
+            "base": "mid",
+            "over": "upper"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "a1",
+        "kind": "text",
+        "at": [
+          58,
+          110
+        ],
+        "text": "一口三峰",
+        "size": 64,
+        "face": "hei",
+        "track": 9,
+        "align": "left",
+        "fill": "#FFF8DE"
+      }
+    },
+    {
+      "add": {
+        "id": "a2",
+        "kind": "text",
+        "at": [
+          60,
+          156
+        ],
+        "text": "阳明山    大屯山",
+        "size": 21,
+        "face": "hei",
+        "track": 6,
+        "align": "left",
+        "fill": "#DFE944"
+      }
+    },
+    {
+      "add": {
+        "id": "a3",
+        "kind": "dot",
+        "at": [
+          861.0,
+          409.23571428571427
+        ],
+        "radius": 5,
+        "fill": "#241034"
+      }
+    },
+    {
+      "add": {
+        "id": "a4",
+        "kind": "text",
+        "at": [
+          861.0,
+          393.23571428571427
+        ],
+        "text": "主峰",
+        "size": 22,
+        "face": "hei",
+        "track": 3,
+        "align": "center",
+        "fill": "#261039"
+      }
+    },
+    {
+      "add": {
+        "id": "a5",
+        "kind": "dot",
+        "at": [
+          413.0,
+          748.9785714285714
+        ],
+        "radius": 5,
+        "fill": "#241034"
+      }
+    },
+    {
+      "add": {
+        "id": "a6",
+        "kind": "text",
+        "at": [
+          413.0,
+          732.9785714285714
+        ],
+        "text": "西峰",
+        "size": 22,
+        "face": "hei",
+        "track": 3,
+        "align": "center",
+        "fill": "#261039"
+      }
+    },
+    {
+      "add": {
+        "id": "a7",
+        "kind": "dot",
+        "at": [
+          609.0,
+          810.75
+        ],
+        "radius": 5,
+        "fill": "#241034"
+      }
+    },
+    {
+      "add": {
+        "id": "a8",
+        "kind": "text",
+        "at": [
+          609.0,
+          794.75
+        ],
+        "text": "南峰",
+        "size": 22,
+        "face": "hei",
+        "track": 3,
+        "align": "center",
+        "fill": "#261039"
+      }
+    }
+  ]
+}

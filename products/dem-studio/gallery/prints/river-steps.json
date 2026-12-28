@@ -1,0 +1,327 @@
+{
+  "doc": "river-steps",
+  "base": 0,
+  "page": {
+    "size": [
+      900,
+      1040
+    ],
+    "paper": "#081322"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "terrain",
+        "kind": "graph",
+        "box": [
+          0,
+          0,
+          900,
+          1040
+        ],
+        "source": "Copernicus_DSM_COG_10_N30_00_E111_00_DEM.tif",
+        "crop": [
+          0.12916666666666668,
+          0.1361111111111111,
+          0.24333333333333335,
+          0.24222222222222223
+        ],
+        "steps": [
+          {
+            "id": "rock",
+            "op": "render",
+            "samples": 48,
+            "penumbra": 50,
+            "azimuth": 305,
+            "altitude": 32,
+            "lift": 1.6
+          },
+          {
+            "id": "dim",
+            "op": "calc",
+            "value": "smooth(0,0.5,0.18+x*0.43+0.55-y*0.8)"
+          },
+          {
+            "id": "ink",
+            "op": "paint",
+            "value": "rock_luma*0.63+height*0.28+0.09*noise(380,18)",
+            "ramp": [
+              [
+                0,
+                "#061221"
+              ],
+              [
+                0.26,
+                "#0e1c2a"
+              ],
+              [
+                0.42,
+                "#213343"
+              ],
+              [
+                0.57,
+                "#566575"
+              ],
+              [
+                0.73,
+                "#bbbbaf"
+              ],
+              [
+                0.88,
+                "#fff2d2"
+              ]
+            ]
+          },
+          {
+            "id": "shade",
+            "op": "paint",
+            "color": "#081322",
+            "alpha": "1-dim*0.94"
+          },
+          {
+            "id": "base",
+            "op": "blend",
+            "base": "ink",
+            "over": "shade"
+          },
+          {
+            "id": "high",
+            "op": "calc",
+            "value": "where(abs(z-63)<1.25,where(fract(z*2)<0.005,1,0),0)*where(y<0.54,1,0)"
+          },
+          {
+            "id": "low",
+            "op": "calc",
+            "value": "where(abs(z-38)<2.6,1,0)"
+          },
+          {
+            "id": "water",
+            "op": "calc",
+            "value": "smooth(0.31,0.62,blur(high+low,1.6))"
+          },
+          {
+            "id": "thread",
+            "op": "calc",
+            "value": "0.39+0.082*sin(y*1480+6*noise(26,32))+noise(350,3)*0.25+0.33*(1-blur(water,5))"
+          },
+          {
+            "id": "gold",
+            "op": "paint",
+            "value": "thread",
+            "ramp": [
+              [
+                0,
+                "#B34B1E"
+              ],
+              [
+                0.4,
+                "#EC872A"
+              ],
+              [
+                0.72,
+                "#FFD37B"
+              ],
+              [
+                1,
+                "#FFF8CD"
+              ]
+            ],
+            "alpha": "water*high"
+          },
+          {
+            "id": "jade",
+            "op": "paint",
+            "value": "thread",
+            "ramp": [
+              [
+                0,
+                "#00687C"
+              ],
+              [
+                0.43,
+                "#1DACAE"
+              ],
+              [
+                0.75,
+                "#9CE9CF"
+              ],
+              [
+                1,
+                "#DFFFF1"
+              ]
+            ],
+            "alpha": "water*low"
+          },
+          {
+            "id": "addgold",
+            "op": "blend",
+            "base": "base",
+            "over": "gold"
+          },
+          {
+            "id": "addjade",
+            "op": "blend",
+            "base": "addgold",
+            "over": "jade"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "a1",
+        "kind": "text",
+        "at": [
+          55,
+          898
+        ],
+        "text": "江阶",
+        "size": 106,
+        "face": "song",
+        "track": 15,
+        "align": "left",
+        "fill": "#F4EAD1"
+      }
+    },
+    {
+      "add": {
+        "id": "a2",
+        "kind": "text",
+        "at": [
+          63,
+          959
+        ],
+        "text": "宜昌   /   葛洲坝",
+        "size": 21,
+        "face": "hei",
+        "track": 4,
+        "align": "left",
+        "fill": "#EFBB69"
+      }
+    },
+    {
+      "add": {
+        "id": "a3",
+        "kind": "path",
+        "points": [
+          [
+            532.7054794520548,
+            515.8256880733945
+          ],
+          [
+            470.70547945205476,
+            453.82568807339453
+          ],
+          [
+            401.70547945205476,
+            453.82568807339453
+          ]
+        ],
+        "stroke": "#FFCB73",
+        "weight": 1.3
+      }
+    },
+    {
+      "add": {
+        "id": "a4",
+        "kind": "dot",
+        "at": [
+          532.7054794520548,
+          515.8256880733945
+        ],
+        "radius": 5,
+        "fill": "#0D1B27"
+      }
+    },
+    {
+      "add": {
+        "id": "a5",
+        "kind": "dot",
+        "at": [
+          532.7054794520548,
+          515.8256880733945
+        ],
+        "radius": 2.5,
+        "fill": "#FFCB73"
+      }
+    },
+    {
+      "add": {
+        "id": "a6",
+        "kind": "text",
+        "at": [
+          401.70547945205476,
+          443.82568807339453
+        ],
+        "text": "62 m",
+        "size": 25,
+        "face": "hei",
+        "track": 1,
+        "align": "left",
+        "fill": "#FFCB73"
+      }
+    },
+    {
+      "add": {
+        "id": "a7",
+        "kind": "path",
+        "points": [
+          [
+            532.7054794520548,
+            552.7981651376148
+          ],
+          [
+            594.7054794520548,
+            614.7981651376148
+          ],
+          [
+            663.7054794520548,
+            614.7981651376148
+          ]
+        ],
+        "stroke": "#8DE6D5",
+        "weight": 1.3
+      }
+    },
+    {
+      "add": {
+        "id": "a8",
+        "kind": "dot",
+        "at": [
+          532.7054794520548,
+          552.7981651376148
+        ],
+        "radius": 5,
+        "fill": "#0D1B27"
+      }
+    },
+    {
+      "add": {
+        "id": "a9",
+        "kind": "dot",
+        "at": [
+          532.7054794520548,
+          552.7981651376148
+        ],
+        "radius": 2.5,
+        "fill": "#8DE6D5"
+      }
+    },
+    {
+      "add": {
+        "id": "a10",
+        "kind": "text",
+        "at": [
+          599.7054794520548,
+          604.7981651376148
+        ],
+        "text": "40 m",
+        "size": 25,
+        "face": "hei",
+        "track": 1,
+        "align": "left",
+        "fill": "#8DE6D5"
+      }
+    }
+  ]
+}

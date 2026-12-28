@@ -1,0 +1,236 @@
+{
+  "doc": "stone-grain",
+  "base": 0,
+  "page": {
+    "size": [
+      740,
+      1000
+    ],
+    "paper": "#f1e5cc"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "main",
+        "kind": "graph",
+        "box": [
+          0,
+          0,
+          740,
+          1000
+        ],
+        "source": "Copernicus_DSM_COG_10_N30_00_E118_00_DEM.tif",
+        "crop": [
+          0.10138888888888889,
+          0.775,
+          0.125,
+          0.14583333333333334
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "samples": 48,
+            "lift": 1.22,
+            "azimuth": 308,
+            "altitude": 42,
+            "penumbra": 50
+          },
+          {
+            "id": "grain",
+            "op": "calc",
+            "value": "noise(810,5)-0.5"
+          },
+          {
+            "id": "tone",
+            "op": "calc",
+            "value": "sun_luma*.95-sun_ao*.18-sun_shadow*.11+grain*.12"
+          },
+          {
+            "id": "stone",
+            "op": "paint",
+            "value": "tone",
+            "ramp": [
+              [
+                0,
+                "#081b27"
+              ],
+              [
+                0.18,
+                "#0a2833"
+              ],
+              [
+                0.4,
+                "#105257"
+              ],
+              [
+                0.62,
+                "#46917f"
+              ],
+              [
+                0.78,
+                "#a2c197"
+              ],
+              [
+                0.94,
+                "#f2cc83"
+              ],
+              [
+                1.1,
+                "#fff4d4"
+              ]
+            ]
+          },
+          {
+            "id": "peaks",
+            "op": "paint",
+            "value": "tone",
+            "ramp": [
+              [
+                0,
+                "#7c1914"
+              ],
+              [
+                0.56,
+                "#de3718"
+              ],
+              [
+                1,
+                "#ff9043"
+              ]
+            ]
+          },
+          {
+            "id": "ink",
+            "op": "blend",
+            "base": "stone",
+            "over": "peaks",
+            "mask": "smooth(1748,1752,z)",
+            "mode": "normal"
+          },
+          {
+            "id": "width",
+            "op": "calc",
+            "value": "min(8,0.35*sqrt(pow(sample(z,1,0)-z,2)+pow(sample(z,0,1)-z,2)))"
+          },
+          {
+            "id": "line",
+            "op": "paint",
+            "color": "#ffedbf"
+          },
+          {
+            "id": "carve",
+            "op": "blend",
+            "base": "ink",
+            "over": "line",
+            "mask": "(1-smooth(width*.5,width+0.5,abs(fract(z/40+.5)-.5)*40))*.48",
+            "mode": "normal"
+          },
+          {
+            "id": "paper",
+            "op": "paint",
+            "value": "grain+noise(9,7)*.12",
+            "ramp": [
+              [
+                -0.5,
+                "#e7d8b9"
+              ],
+              [
+                0.5,
+                "#f9f1d9"
+              ]
+            ]
+          },
+          {
+            "id": "mist",
+            "op": "calc",
+            "value": "smooth(460,1170,z+noise(8,6)*90+grain*80)*smooth(0,.18,y)*(1-smooth(.68,.8,x)*(1-smooth(.205,.29,y)))"
+          },
+          {
+            "id": "outprint",
+            "op": "blend",
+            "base": "paper",
+            "over": "carve",
+            "mask": "mist",
+            "mode": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "shi",
+        "kind": "text",
+        "at": [
+          608,
+          120
+        ],
+        "text": "石",
+        "size": 65,
+        "track": 0,
+        "face": "song",
+        "fill": "#18363b"
+      }
+    },
+    {
+      "add": {
+        "id": "wen",
+        "kind": "text",
+        "at": [
+          608,
+          195
+        ],
+        "text": "紋",
+        "size": 65,
+        "track": 0,
+        "face": "song",
+        "fill": "#18363b"
+      }
+    },
+    {
+      "add": {
+        "id": "loc0",
+        "kind": "text",
+        "at": [
+          575,
+          94
+        ],
+        "text": "黃",
+        "size": 19,
+        "track": 0,
+        "face": "song",
+        "fill": "#bb311a"
+      }
+    },
+    {
+      "add": {
+        "id": "loc1",
+        "kind": "text",
+        "at": [
+          575,
+          118
+        ],
+        "text": "山",
+        "size": 19,
+        "track": 0,
+        "face": "song",
+        "fill": "#bb311a"
+      }
+    },
+    {
+      "add": {
+        "id": "pt",
+        "kind": "text",
+        "at": [
+          485,
+          959
+        ],
+        "text": "30°08′ N   118°10′ E",
+        "size": 14,
+        "track": 2,
+        "face": "song",
+        "fill": "#18363b"
+      }
+    }
+  ]
+}

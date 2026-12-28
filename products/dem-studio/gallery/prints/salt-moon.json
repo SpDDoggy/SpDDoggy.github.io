@@ -1,0 +1,579 @@
+{
+  "doc": "salt-moon",
+  "base": 0,
+  "page": {
+    "size": [
+      1200,
+      1130
+    ],
+    "paper": "#132d38"
+  },
+  "ops": [
+    {
+      "add": {
+        "kind": "graph",
+        "id": "basin",
+        "box": [
+          0,
+          0,
+          1200,
+          1130
+        ],
+        "source": "Copernicus_DSM_COG_10_N42_00_E089_00_DEM.tif",
+        "crop": [
+          0,
+          0,
+          0.9,
+          0.625
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "azimuth": 312,
+            "altitude": 30,
+            "lift": 5,
+            "penumbra": 50,
+            "samples": 48
+          },
+          {
+            "id": "pigment",
+            "op": "paint",
+            "value": "z",
+            "ramp": [
+              [
+                -157,
+                "#fffbde"
+              ],
+              [
+                -152,
+                "#fff4c6"
+              ],
+              [
+                -149,
+                "#f7d687"
+              ],
+              [
+                -145,
+                "#e99850"
+              ],
+              [
+                -135,
+                "#d65b32"
+              ],
+              [
+                -100,
+                "#982e27"
+              ],
+              [
+                -60,
+                "#562433"
+              ],
+              [
+                0,
+                "#202737"
+              ],
+              [
+                85,
+                "#163541"
+              ],
+              [
+                420,
+                "#1d5260"
+              ],
+              [
+                1100,
+                "#38727c"
+              ]
+            ]
+          },
+          {
+            "id": "shine",
+            "op": "calc",
+            "value": "0.53+sun_luma*0.94+0.1*(noise(510,5)-0.5)"
+          },
+          {
+            "id": "rock",
+            "op": "paint",
+            "rgb": [
+              "pigment_r*shine",
+              "pigment_g*shine",
+              "pigment_b*shine"
+            ]
+          },
+          {
+            "id": "rings",
+            "op": "paint",
+            "color": "#ffc679",
+            "alpha": "(1-smooth(0.08,0.32,abs(sin(blur(z,1.5)*0.314159))))*smooth(-151,-137,z)*(1-smooth(0,5,z))*0.63"
+          },
+          {
+            "id": "ink",
+            "op": "blend",
+            "base": "rock",
+            "over": "rings"
+          },
+          {
+            "id": "zero",
+            "op": "paint",
+            "color": "#ffe5a7",
+            "alpha": "1-smooth(0.3,2.6,abs(blur(z,1)))"
+          },
+          {
+            "id": "mapa",
+            "op": "blend",
+            "base": "ink",
+            "over": "zero"
+          },
+          {
+            "id": "shade",
+            "op": "paint",
+            "color": "#061e31",
+            "alpha": "smooth(.60,1,y)*.84"
+          },
+          {
+            "id": "result",
+            "op": "blend",
+            "base": "mapa",
+            "over": "shade"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "kind": "path",
+        "id": "m1",
+        "points": [
+          [
+            480,
+            0
+          ],
+          [
+            480,
+            912
+          ]
+        ],
+        "stroke": "#fff4cb",
+        "weight": 0.85
+      }
+    },
+    {
+      "add": {
+        "kind": "path",
+        "id": "m2",
+        "points": [
+          [
+            480,
+            563.4933333333333
+          ],
+          [
+            480,
+            754.84
+          ]
+        ],
+        "stroke": "#864327",
+        "weight": 1.1
+      }
+    },
+    {
+      "add": {
+        "kind": "path",
+        "id": "m3",
+        "points": [
+          [
+            471,
+            132.08444444444444
+          ],
+          [
+            489,
+            132.08444444444444
+          ]
+        ],
+        "stroke": "#fff4cb",
+        "weight": 1.5
+      }
+    },
+    {
+      "add": {
+        "kind": "dot",
+        "id": "m4",
+        "at": [
+          480,
+          132.08444444444444
+        ],
+        "radius": 4.1,
+        "fill": "#132d38"
+      }
+    },
+    {
+      "add": {
+        "kind": "dot",
+        "id": "m5",
+        "at": [
+          480,
+          132.08444444444444
+        ],
+        "radius": 2.4,
+        "fill": "#f6cd84"
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "m6",
+        "at": [
+          498,
+          124.08444444444444
+        ],
+        "text": "0 m",
+        "size": 17,
+        "face": "hei",
+        "fill": "#fff4cb",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "path",
+        "id": "m7",
+        "points": [
+          [
+            471,
+            563.4933333333333
+          ],
+          [
+            489,
+            563.4933333333333
+          ]
+        ],
+        "stroke": "#fff4cb",
+        "weight": 1.5
+      }
+    },
+    {
+      "add": {
+        "kind": "dot",
+        "id": "m8",
+        "at": [
+          480,
+          563.4933333333333
+        ],
+        "radius": 4.1,
+        "fill": "#132d38"
+      }
+    },
+    {
+      "add": {
+        "kind": "dot",
+        "id": "m9",
+        "at": [
+          480,
+          563.4933333333333
+        ],
+        "radius": 2.4,
+        "fill": "#f6cd84"
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "m10",
+        "at": [
+          498,
+          582.4933333333333
+        ],
+        "text": "−150 m",
+        "size": 17,
+        "face": "hei",
+        "fill": "#132d38",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "path",
+        "id": "m11",
+        "points": [
+          [
+            471,
+            754.84
+          ],
+          [
+            489,
+            754.84
+          ]
+        ],
+        "stroke": "#fff4cb",
+        "weight": 1.5
+      }
+    },
+    {
+      "add": {
+        "kind": "dot",
+        "id": "m12",
+        "at": [
+          480,
+          754.84
+        ],
+        "radius": 4.1,
+        "fill": "#132d38"
+      }
+    },
+    {
+      "add": {
+        "kind": "dot",
+        "id": "m13",
+        "at": [
+          480,
+          754.84
+        ],
+        "radius": 2.4,
+        "fill": "#f6cd84"
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "m14",
+        "at": [
+          498,
+          746.84
+        ],
+        "text": "−150 m",
+        "size": 17,
+        "face": "hei",
+        "fill": "#132d38",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "path",
+        "id": "m15",
+        "points": [
+          [
+            471,
+            832.6844444444445
+          ],
+          [
+            489,
+            832.6844444444445
+          ]
+        ],
+        "stroke": "#fff4cb",
+        "weight": 1.5
+      }
+    },
+    {
+      "add": {
+        "kind": "dot",
+        "id": "m16",
+        "at": [
+          480,
+          832.6844444444445
+        ],
+        "radius": 4.1,
+        "fill": "#132d38"
+      }
+    },
+    {
+      "add": {
+        "kind": "dot",
+        "id": "m17",
+        "at": [
+          480,
+          832.6844444444445
+        ],
+        "radius": 2.4,
+        "fill": "#f6cd84"
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "m18",
+        "at": [
+          498,
+          851.6844444444445
+        ],
+        "text": "0 m",
+        "size": 17,
+        "face": "hei",
+        "fill": "#fff4cb",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "m19",
+        "at": [
+          498,
+          909
+        ],
+        "text": "89.36° E",
+        "size": 16,
+        "face": "hei",
+        "fill": "#f6cd84",
+        "track": 1
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "m20",
+        "at": [
+          57,
+          1000
+        ],
+        "text": "盐月",
+        "size": 101,
+        "face": "song",
+        "fill": "#fff4cb",
+        "track": 10
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "m21",
+        "at": [
+          66,
+          1058
+        ],
+        "text": "吐鲁番  ·  艾丁湖",
+        "size": 23,
+        "face": "song",
+        "fill": "#f6cd84",
+        "track": 5
+      }
+    },
+    {
+      "add": {
+        "kind": "dot",
+        "id": "m22",
+        "at": [
+          315,
+          952
+        ],
+        "radius": 20,
+        "fill": "#f6cd84"
+      }
+    },
+    {
+      "add": {
+        "kind": "dot",
+        "id": "m23",
+        "at": [
+          321,
+          946
+        ],
+        "radius": 19,
+        "fill": "#132d38"
+      }
+    },
+    {
+      "add": {
+        "kind": "path",
+        "id": "m24",
+        "points": [
+          [
+            985,
+            1055
+          ],
+          [
+            1132,
+            1055
+          ]
+        ],
+        "stroke": "#f6cd84",
+        "weight": 1.6
+      }
+    },
+    {
+      "add": {
+        "kind": "path",
+        "id": "m25",
+        "points": [
+          [
+            985,
+            1049
+          ],
+          [
+            985,
+            1056
+          ]
+        ],
+        "stroke": "#f6cd84",
+        "weight": 1.6
+      }
+    },
+    {
+      "add": {
+        "kind": "path",
+        "id": "m26",
+        "points": [
+          [
+            1058.5,
+            1049
+          ],
+          [
+            1058.5,
+            1056
+          ]
+        ],
+        "stroke": "#f6cd84",
+        "weight": 1.6
+      }
+    },
+    {
+      "add": {
+        "kind": "path",
+        "id": "m27",
+        "points": [
+          [
+            1132,
+            1049
+          ],
+          [
+            1132,
+            1056
+          ]
+        ],
+        "stroke": "#f6cd84",
+        "weight": 1.6
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "m28",
+        "at": [
+          985,
+          1034
+        ],
+        "text": "0",
+        "size": 15,
+        "face": "hei",
+        "fill": "#f6cd84",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "m29",
+        "at": [
+          1080,
+          1034
+        ],
+        "text": "10 km",
+        "size": 15,
+        "face": "hei",
+        "fill": "#f6cd84",
+        "track": 0
+      }
+    }
+  ]
+}

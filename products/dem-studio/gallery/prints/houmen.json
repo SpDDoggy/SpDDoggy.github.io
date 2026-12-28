@@ -1,0 +1,406 @@
+{
+  "doc": "houmen",
+  "base": 0,
+  "page": {
+    "size": [
+      1400,
+      1000
+    ],
+    "paper": "#112e51"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "chart",
+        "kind": "graph",
+        "box": [
+          0,
+          0,
+          1400,
+          1000
+        ],
+        "source": "Copernicus_DSM_COG_10_N23_00_E119_00_DEM.tif",
+        "crop": [
+          0.4888888888888889,
+          0.30277777777777776,
+          0.1111111111111111,
+          0.07277777777777777
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "samples": 48,
+            "penumbra": 50,
+            "lift": 7,
+            "azimuth": 310,
+            "altitude": 34
+          },
+          {
+            "id": "land",
+            "op": "calc",
+            "value": "smooth(0.25,1.1,z)"
+          },
+          {
+            "id": "speck",
+            "op": "calc",
+            "value": "noise(1750,5)-0.5"
+          },
+          {
+            "id": "reach",
+            "op": "calc",
+            "value": "blur(distance(land>0.5),2.4)"
+          },
+          {
+            "id": "curl",
+            "op": "calc",
+            "value": "pow(reach+2,0.76)*2.85"
+          },
+          {
+            "id": "etch",
+            "op": "calc",
+            "value": "smooth(0.76,1,cos(curl))"
+          },
+          {
+            "id": "grain",
+            "op": "calc",
+            "value": "(0.55+0.45*noise(24,8))*etch*(1-smooth(30,170,reach))"
+          },
+          {
+            "id": "ocean",
+            "op": "paint",
+            "value": "0.08+0.46*exp(-reach/39)+0.10*x+0.12*y+grain*0.4+speck*0.064+noise(6,3)*0.066",
+            "ramp": [
+              [
+                0,
+                "#0d1b39"
+              ],
+              [
+                0.24,
+                "#112e51"
+              ],
+              [
+                0.46,
+                "#165574"
+              ],
+              [
+                0.69,
+                "#328a99"
+              ],
+              [
+                0.9,
+                "#8bc6be"
+              ],
+              [
+                1.2,
+                "#fcf5d6"
+              ]
+            ]
+          },
+          {
+            "id": "shell",
+            "op": "paint",
+            "value": "0.32*height+0.86*sun_luma+speck*0.115-0.18",
+            "ramp": [
+              [
+                0,
+                "#564a3b"
+              ],
+              [
+                0.18,
+                "#967653"
+              ],
+              [
+                0.37,
+                "#d4b277"
+              ],
+              [
+                0.56,
+                "#fae5b6"
+              ],
+              [
+                0.82,
+                "#fffae4"
+              ]
+            ]
+          },
+          {
+            "id": "print",
+            "op": "blend",
+            "base": "ocean",
+            "over": "shell",
+            "mask": "land"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "n1",
+        "kind": "text",
+        "at": [
+          74,
+          139
+        ],
+        "text": "一线过吼门",
+        "face": "song",
+        "fill": "#fceecf",
+        "size": 76,
+        "track": 10,
+        "align": "left"
+      }
+    },
+    {
+      "add": {
+        "id": "n2",
+        "kind": "text",
+        "at": [
+          80,
+          202
+        ],
+        "text": "澎 湖   ·   跨 海 大 桥",
+        "face": "song",
+        "fill": "#fceecf",
+        "size": 23,
+        "track": 3,
+        "align": "left"
+      }
+    },
+    {
+      "add": {
+        "id": "n3",
+        "kind": "path",
+        "points": [
+          [
+            645.75,
+            791.9847328244275
+          ],
+          [
+            670.25,
+            750.0
+          ],
+          [
+            778.75,
+            532.4427480916031
+          ],
+          [
+            799.75,
+            490.4580152671756
+          ]
+        ],
+        "stroke": "#fceecf",
+        "weight": 8
+      }
+    },
+    {
+      "add": {
+        "id": "n4",
+        "kind": "path",
+        "points": [
+          [
+            645.75,
+            791.9847328244275
+          ],
+          [
+            670.25,
+            750.0
+          ],
+          [
+            778.75,
+            532.4427480916031
+          ],
+          [
+            799.75,
+            490.4580152671756
+          ]
+        ],
+        "stroke": "#ff4925",
+        "weight": 4.7
+      }
+    },
+    {
+      "add": {
+        "id": "n5",
+        "kind": "dot",
+        "at": [
+          645.75,
+          791.9847328244275
+        ],
+        "radius": 11,
+        "fill": "#fceecf"
+      }
+    },
+    {
+      "add": {
+        "id": "n6",
+        "kind": "dot",
+        "at": [
+          645.75,
+          791.9847328244275
+        ],
+        "radius": 8,
+        "fill": "#ff4925"
+      }
+    },
+    {
+      "add": {
+        "id": "n7",
+        "kind": "dot",
+        "at": [
+          645.75,
+          791.9847328244275
+        ],
+        "radius": 3,
+        "fill": "#fceecf"
+      }
+    },
+    {
+      "add": {
+        "id": "n8",
+        "kind": "dot",
+        "at": [
+          799.75,
+          490.4580152671756
+        ],
+        "radius": 11,
+        "fill": "#fceecf"
+      }
+    },
+    {
+      "add": {
+        "id": "n9",
+        "kind": "dot",
+        "at": [
+          799.75,
+          490.4580152671756
+        ],
+        "radius": 8,
+        "fill": "#ff4925"
+      }
+    },
+    {
+      "add": {
+        "id": "n10",
+        "kind": "dot",
+        "at": [
+          799.75,
+          490.4580152671756
+        ],
+        "radius": 3,
+        "fill": "#fceecf"
+      }
+    },
+    {
+      "add": {
+        "id": "n11",
+        "kind": "text",
+        "at": [
+          508,
+          640
+        ],
+        "text": "西屿",
+        "face": "song",
+        "fill": "#fceecf",
+        "size": 30,
+        "track": 9,
+        "align": "left"
+      }
+    },
+    {
+      "add": {
+        "id": "n12",
+        "kind": "text",
+        "at": [
+          645,
+          394
+        ],
+        "text": "白沙",
+        "face": "song",
+        "fill": "#fceecf",
+        "size": 30,
+        "track": 9,
+        "align": "left"
+      }
+    },
+    {
+      "add": {
+        "id": "n13",
+        "kind": "text",
+        "at": [
+          883,
+          667
+        ],
+        "text": "吼",
+        "face": "song",
+        "fill": "#cde5db",
+        "size": 25,
+        "track": 0,
+        "align": "left"
+      }
+    },
+    {
+      "add": {
+        "id": "n14",
+        "kind": "text",
+        "at": [
+          862,
+          709
+        ],
+        "text": "门",
+        "face": "song",
+        "fill": "#cde5db",
+        "size": 25,
+        "track": 0,
+        "align": "left"
+      }
+    },
+    {
+      "add": {
+        "id": "n15",
+        "kind": "text",
+        "at": [
+          841,
+          751
+        ],
+        "text": "水",
+        "face": "song",
+        "fill": "#cde5db",
+        "size": 25,
+        "track": 0,
+        "align": "left"
+      }
+    },
+    {
+      "add": {
+        "id": "n16",
+        "kind": "text",
+        "at": [
+          820,
+          793
+        ],
+        "text": "道",
+        "face": "song",
+        "fill": "#cde5db",
+        "size": 25,
+        "track": 0,
+        "align": "left"
+      }
+    },
+    {
+      "add": {
+        "id": "n17",
+        "kind": "text",
+        "at": [
+          355,
+          201
+        ],
+        "text": "2 494 m",
+        "face": "song",
+        "fill": "#fceecf",
+        "size": 23,
+        "track": 3,
+        "align": "left"
+      }
+    }
+  ]
+}

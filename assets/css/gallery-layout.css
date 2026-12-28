@@ -25,3 +25,20 @@ body.print-gallery:not(.viewing) .reader.exhibit{padding:18px 0 24px}
 body.print-gallery:not(.viewing) .reader .wall{margin-top:26px;--w:min(88vw,calc((100svh - 230px)*1.54),1250px)}
 }
 @media(min-width:701px){body.print-gallery:not(.viewing) .reader.exhibit{padding-bottom:30px}}
+
+/* Rows share a baseline without trimming the print margins. */
+.print-gallery .wall .print-row {
+ display:flex;
+ grid-column:1/-1;
+ gap:var(--g);
+ align-items:flex-start;
+ min-width:0;
+}
+.print-gallery .wall .print-row .tile {
+ flex:var(--ratio) 1 0;
+}
+.print-gallery .wall .print-row .tile:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:700px) {
+ .print-gallery .wall .print-row {flex-wrap:wrap}
+ .print-gallery .wall .print-row .tile {flex:1 1 100%}
+}

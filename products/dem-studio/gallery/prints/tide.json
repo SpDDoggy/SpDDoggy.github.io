@@ -1,0 +1,306 @@
+{
+  "doc": "tide",
+  "base": 0,
+  "page": {
+    "size": [
+      875,
+      1000
+    ],
+    "paper": "#081637"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "terrain",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N30_00_E121_00_DEM.tif",
+        "box": [
+          0,
+          0,
+          875,
+          1000
+        ],
+        "crop": [
+          0.5155555555555555,
+          0.85,
+          0.09,
+          0.08888888888888889
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "samples": 48,
+            "lift": 1.5,
+            "azimuth": 307,
+            "altitude": 32,
+            "penumbra": 50
+          },
+          {
+            "id": "rad",
+            "op": "calc",
+            "value": "sqrt(pow((x-0.41667)*0.875,2)+pow(y-0.56875,2))"
+          },
+          {
+            "id": "land",
+            "op": "calc",
+            "value": "smooth(12,30,z)"
+          },
+          {
+            "id": "grain",
+            "op": "calc",
+            "value": "noise(630,9)-0.5"
+          },
+          {
+            "id": "low",
+            "op": "calc",
+            "value": "smooth(-0.1,5,z)*0.44+0.19*sun_luma+0.08*grain+0.15*y"
+          },
+          {
+            "id": "flat",
+            "op": "paint",
+            "value": "low",
+            "ramp": [
+              [
+                0,
+                "#081637"
+              ],
+              [
+                0.22,
+                "#0e2748"
+              ],
+              [
+                0.45,
+                "#164259"
+              ],
+              [
+                0.72,
+                "#488684"
+              ],
+              [
+                1,
+                "#b0c7a2"
+              ]
+            ]
+          },
+          {
+            "id": "hill",
+            "op": "paint",
+            "value": "0.86*sun_luma+0.25*smooth(15,260,z)+grain*0.1",
+            "ramp": [
+              [
+                0,
+                "#3b1b29"
+              ],
+              [
+                0.25,
+                "#8d3430"
+              ],
+              [
+                0.42,
+                "#d6572d"
+              ],
+              [
+                0.62,
+                "#faa247"
+              ],
+              [
+                0.85,
+                "#ffda85"
+              ],
+              [
+                1,
+                "#ffefbe"
+              ]
+            ]
+          },
+          {
+            "id": "mixone",
+            "op": "blend",
+            "base": "flat",
+            "over": "hill",
+            "mask": "land"
+          },
+          {
+            "id": "tide",
+            "op": "calc",
+            "value": "rad*70+0.15*sin(rad*60)"
+          },
+          {
+            "id": "foam",
+            "op": "calc",
+            "value": "smooth(0.78,1,cos(6.28318*tide))*(0.62+0.37*cos(0.82*tide))"
+          },
+          {
+            "id": "rings",
+            "op": "paint",
+            "color": "#fce6a6",
+            "alpha": "foam*(1-land)*smooth(0.07,0.108,rad)*(1-smooth(0.25,0.52,rad))*0.91"
+          },
+          {
+            "id": "printmap",
+            "op": "blend",
+            "base": "mixone",
+            "over": "rings"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "head0",
+        "kind": "text",
+        "at": [
+          781,
+          101
+        ],
+        "text": "潮",
+        "size": 58,
+        "face": "song",
+        "fill": "#ffe8af",
+        "align": "center",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "head1",
+        "kind": "text",
+        "at": [
+          781,
+          168
+        ],
+        "text": "去",
+        "size": 58,
+        "face": "song",
+        "fill": "#ffe8af",
+        "align": "center",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "head2",
+        "kind": "text",
+        "at": [
+          781,
+          235
+        ],
+        "text": "山",
+        "size": 58,
+        "face": "song",
+        "fill": "#ffe8af",
+        "align": "center",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "head3",
+        "kind": "text",
+        "at": [
+          781,
+          302
+        ],
+        "text": "留",
+        "size": 58,
+        "face": "song",
+        "fill": "#ffe8af",
+        "align": "center",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "note0",
+        "kind": "text",
+        "at": [
+          717,
+          77
+        ],
+        "text": "慈",
+        "size": 17,
+        "face": "song",
+        "fill": "#f9c679",
+        "align": "center",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "note1",
+        "kind": "text",
+        "at": [
+          717,
+          101
+        ],
+        "text": "溪",
+        "size": 17,
+        "face": "song",
+        "fill": "#f9c679",
+        "align": "center",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "note2",
+        "kind": "text",
+        "at": [
+          717,
+          125
+        ],
+        "text": "伏",
+        "size": 17,
+        "face": "song",
+        "fill": "#f9c679",
+        "align": "center",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "note3",
+        "kind": "text",
+        "at": [
+          717,
+          149
+        ],
+        "text": "龙",
+        "size": 17,
+        "face": "song",
+        "fill": "#f9c679",
+        "align": "center",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "note4",
+        "kind": "text",
+        "at": [
+          717,
+          173
+        ],
+        "text": "山",
+        "size": 17,
+        "face": "song",
+        "fill": "#f9c679",
+        "align": "center",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "id": "mark",
+        "kind": "dot",
+        "at": [
+          781,
+          345
+        ],
+        "radius": 10,
+        "fill": "#ed5931"
+      }
+    }
+  ]
+}

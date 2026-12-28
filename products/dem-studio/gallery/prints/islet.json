@@ -1,0 +1,271 @@
+{
+  "doc": "islet",
+  "base": 0,
+  "page": {
+    "size": [
+      1200,
+      884
+    ],
+    "paper": "#f9efcc"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "relief",
+        "kind": "graph",
+        "box": [
+          0,
+          0,
+          1200,
+          884
+        ],
+        "source": "Copernicus_DSM_COG_10_N25_00_E121_00_DEM.tif",
+        "crop": [
+          0.625,
+          0.7527777777777778,
+          0.22916666666666666,
+          0.1527777777777778
+        ],
+        "steps": [
+          {
+            "id": "etch",
+            "op": "render",
+            "samples": 40,
+            "lift": 3.3,
+            "azimuth": 313,
+            "altitude": 36,
+            "penumbra": 50
+          },
+          {
+            "id": "land",
+            "op": "calc",
+            "value": "smooth(.15,1.3,z)"
+          },
+          {
+            "id": "fibre",
+            "op": "calc",
+            "value": "noise(658,53)-.5"
+          },
+          {
+            "id": "wood",
+            "op": "calc",
+            "value": "etch_luma*.89+height*.19+fibre*.12+.05*sin(625*x+320*y)"
+          },
+          {
+            "id": "mountain",
+            "op": "paint",
+            "value": "wood",
+            "ramp": [
+              [
+                0,
+                "#071d1b"
+              ],
+              [
+                0.38,
+                "#092b24"
+              ],
+              [
+                0.5,
+                "#134535"
+              ],
+              [
+                0.6,
+                "#34674e"
+              ],
+              [
+                0.7,
+                "#71a07c"
+              ],
+              [
+                0.8,
+                "#c9c893"
+              ],
+              [
+                0.96,
+                "#f8edcb"
+              ]
+            ],
+            "alpha": "land"
+          },
+          {
+            "id": "radiusm",
+            "op": "calc",
+            "value": "sqrt((x-0.7072727272727273)*(x-0.7072727272727273)+(y-0.3572727272727273)*(y-0.3572727272727273)*.5427)"
+          },
+          {
+            "id": "sea",
+            "op": "paint",
+            "value": "fibre*.28+.3*smooth(.6,1,sin(590*y+noise(12,7)*6))",
+            "ramp": [
+              [
+                -0.16,
+                "#fff6dc"
+              ],
+              [
+                0.16,
+                "#f5ebce"
+              ],
+              [
+                0.52,
+                "#ddcfa9"
+              ]
+            ]
+          },
+          {
+            "id": "ring",
+            "op": "paint",
+            "color": "#d94520",
+            "alpha": "(1-smooth(-.28,.28,cos(800*radiusm)-.89+radiusm*7))*(1-smooth(.154,.155,radiusm))*(1-smooth(.02,.13,blur(land,3)))"
+          },
+          {
+            "id": "seaart",
+            "op": "blend",
+            "base": "sea",
+            "over": "ring"
+          },
+          {
+            "id": "finalart",
+            "op": "blend",
+            "base": "seaart",
+            "over": "mountain"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "label1",
+        "at": [
+          527,
+          132
+        ],
+        "text": "山",
+        "size": 85,
+        "face": "song",
+        "fill": "#0d332a",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "label2",
+        "at": [
+          527,
+          222
+        ],
+        "text": "成",
+        "size": 85,
+        "face": "song",
+        "fill": "#0d332a",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "label3",
+        "at": [
+          527,
+          312
+        ],
+        "text": "屿",
+        "size": 85,
+        "face": "song",
+        "fill": "#0d332a",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "label4",
+        "at": [
+          489,
+          194
+        ],
+        "text": "台",
+        "size": 21,
+        "face": "song",
+        "fill": "#bc4021",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "label5",
+        "at": [
+          489,
+          223
+        ],
+        "text": "湾",
+        "size": 21,
+        "face": "song",
+        "fill": "#bc4021",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "label6",
+        "at": [
+          489,
+          252
+        ],
+        "text": "北",
+        "size": 21,
+        "face": "song",
+        "fill": "#bc4021",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "label7",
+        "at": [
+          489,
+          281
+        ],
+        "text": "岸",
+        "size": 21,
+        "face": "song",
+        "fill": "#bc4021",
+        "track": 0
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "label8",
+        "at": [
+          385,
+          155
+        ],
+        "text": "野柳岬",
+        "size": 21,
+        "face": "song",
+        "fill": "#0d332a",
+        "track": 4
+      }
+    },
+    {
+      "add": {
+        "kind": "text",
+        "id": "label9",
+        "at": [
+          1048,
+          325
+        ],
+        "text": "基隆屿",
+        "size": 21,
+        "face": "song",
+        "fill": "#0d332a",
+        "track": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "doc": "two-steps",
+  "base": 0,
+  "page": {
+    "size": [
+      1210,
+      1000
+    ],
+    "paper": "#fff7dd"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "ground",
+        "kind": "graph",
+        "box": [
+          0,
+          0,
+          1210,
+          1000
+        ],
+        "source": "Copernicus_DSM_COG_10_N25_00_E121_00_DEM.tif",
+        "crop": [
+          0.355,
+          0.8880555555555556,
+          0.135,
+          0.10111111111111111
+        ],
+        "steps": [
+          {
+            "id": "day",
+            "op": "render",
+            "samples": 48,
+            "penumbra": 50,
+            "lift": 3.1,
+            "azimuth": 305,
+            "altitude": 36
+          },
+          {
+            "id": "air",
+            "op": "calc",
+            "value": "blur(day_luma,0.7)"
+          },
+          {
+            "id": "screen",
+            "op": "calc",
+            "value": "sin(2*pi*0.134*(x*1210+y*1000))+sin(2*pi*0.134*(x*1210-y*1000))"
+          },
+          {
+            "id": "grain",
+            "op": "calc",
+            "value": "noise(1710,30)-0.5"
+          },
+          {
+            "id": "tone",
+            "op": "calc",
+            "value": "air+0.055*grain+0.06*height"
+          },
+          {
+            "id": "high",
+            "op": "paint",
+            "value": "tone",
+            "ramp": [
+              [
+                0,
+                "#210b33"
+              ],
+              [
+                0.31,
+                "#481232"
+              ],
+              [
+                0.47,
+                "#821238"
+              ],
+              [
+                0.535,
+                "#bb1934"
+              ],
+              [
+                0.64,
+                "#f12e28"
+              ],
+              [
+                0.77,
+                "#ff6641"
+              ],
+              [
+                0.87,
+                "#ff9762"
+              ],
+              [
+                1,
+                "#ffdca8"
+              ]
+            ]
+          },
+          {
+            "id": "low",
+            "op": "paint",
+            "value": "0.52*air+0.45-clip(z,0,28)/104+grain*0.065",
+            "ramp": [
+              [
+                0,
+                "#4a75a8"
+              ],
+              [
+                0.42,
+                "#96c1d3"
+              ],
+              [
+                0.63,
+                "#cce2df"
+              ],
+              [
+                0.89,
+                "#f9f4e3"
+              ]
+            ]
+          },
+          {
+            "id": "ink",
+            "op": "paint",
+            "color": "#16498f"
+          },
+          {
+            "id": "print",
+            "op": "blend",
+            "base": "low",
+            "over": "ink",
+            "mask": "0.5*smooth(1.19,1.86,screen+0.5-0.85*air+0.014*z)"
+          },
+          {
+            "id": "edge",
+            "op": "calc",
+            "value": "blur(z,6)"
+          },
+          {
+            "id": "over",
+            "op": "blend",
+            "base": "print",
+            "over": "high",
+            "mask": "smooth(33,37,edge)"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "spota",
+        "kind": "dot",
+        "at": [
+          180.50411522633743,
+          614.0109890109891
+        ],
+        "radius": 7,
+        "fill": "#fff7dd"
+      }
+    },
+    {
+      "add": {
+        "id": "taga",
+        "kind": "text",
+        "at": [
+          199.50411522633743,
+          605.0109890109891
+        ],
+        "text": "林口台地",
+        "size": 18,
+        "fill": "#fff7dd",
+        "track": 4,
+        "face": "hei",
+        "bold": true
+      }
+    },
+    {
+      "add": {
+        "id": "vala",
+        "kind": "text",
+        "at": [
+          198.50411522633743,
+          637.0109890109891
+        ],
+        "text": "254 m",
+        "size": 26,
+        "fill": "#fff7dd",
+        "track": 1,
+        "face": "hei",
+        "bold": false
+      }
+    },
+    {
+      "add": {
+        "id": "spotb",
+        "kind": "dot",
+        "at": [
+          987.1707818930041,
+          614.0109890109891
+        ],
+        "radius": 7,
+        "fill": "#15122a"
+      }
+    },
+    {
+      "add": {
+        "id": "tagb",
+        "kind": "text",
+        "at": [
+          1006.1707818930041,
+          605.0109890109891
+        ],
+        "text": "台北盆地",
+        "size": 18,
+        "fill": "#15122a",
+        "track": 4,
+        "face": "hei",
+        "bold": true
+      }
+    },
+    {
+      "add": {
+        "id": "valb",
+        "kind": "text",
+        "at": [
+          1005.1707818930041,
+          637.0109890109891
+        ],
+        "text": "11 m",
+        "size": 26,
+        "fill": "#15122a",
+        "track": 1,
+        "face": "hei",
+        "bold": false
+      }
+    },
+    {
+      "add": {
+        "id": "first",
+        "kind": "text",
+        "at": [
+          752,
+          826
+        ],
+        "text": "一城",
+        "size": 101,
+        "fill": "#15122a",
+        "track": 0,
+        "face": "hei",
+        "bold": true
+      }
+    },
+    {
+      "add": {
+        "id": "last",
+        "kind": "text",
+        "at": [
+          949,
+          930
+        ],
+        "text": "两阶",
+        "size": 101,
+        "fill": "#15122a",
+        "track": 0,
+        "face": "hei",
+        "bold": true
+      }
+    }
+  ]
+}

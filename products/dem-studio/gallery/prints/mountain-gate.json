@@ -1,0 +1,391 @@
+{
+  "doc": "mountain-gate",
+  "base": 0,
+  "page": {
+    "size": [
+      800,
+      1000
+    ],
+    "paper": "#03151e"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "body",
+        "kind": "graph",
+        "box": [
+          0,
+          0,
+          800,
+          1000
+        ],
+        "source": "Copernicus_DSM_COG_10_N24_00_E110_00_DEM.tif",
+        "crop": [
+          0.4388888888888889,
+          0.04055555555555555,
+          0.11944444444444445,
+          0.1361111111111111
+        ],
+        "steps": [
+          {
+            "id": "jade",
+            "op": "render",
+            "samples": 48,
+            "lift": 1.35,
+            "azimuth": 315,
+            "altitude": 27,
+            "penumbra": 50
+          },
+          {
+            "id": "dust",
+            "op": "calc",
+            "value": "noise(410,71)-0.5"
+          },
+          {
+            "id": "light",
+            "op": "calc",
+            "value": "1.08*jade_luma+0.14*smooth(160,480,z)+0.048*dust-0.26-0.11*jade_shadow"
+          },
+          {
+            "id": "stone",
+            "op": "paint",
+            "value": "light",
+            "ramp": [
+              [
+                0,
+                "#03151e"
+              ],
+              [
+                0.22,
+                "#05232e"
+              ],
+              [
+                0.35,
+                "#082f39"
+              ],
+              [
+                0.56,
+                "#17645d"
+              ],
+              [
+                0.72,
+                "#61a580"
+              ],
+              [
+                0.86,
+                "#b4c48d"
+              ],
+              [
+                1,
+                "#fff1ae"
+              ]
+            ]
+          },
+          {
+            "id": "thread",
+            "op": "paint",
+            "color": "#ffdc88",
+            "alpha": "0.22*smooth(0.94,1,cos(z*0.112))*smooth(135,240,z)*(1-jade_shadow)"
+          },
+          {
+            "id": "hills",
+            "op": "blend",
+            "base": "stone",
+            "over": "thread"
+          },
+          {
+            "id": "low",
+            "op": "paint",
+            "value": "z+2*dust",
+            "ramp": [
+              [
+                100,
+                "#fffadd"
+              ],
+              [
+                119,
+                "#fff2b6"
+              ],
+              [
+                125,
+                "#ffce68"
+              ],
+              [
+                132,
+                "#f79032"
+              ],
+              [
+                140,
+                "#c23e1b"
+              ],
+              [
+                155,
+                "#561e18"
+              ]
+            ],
+            "alpha": "1-smooth(137,149,z)"
+          },
+          {
+            "id": "land",
+            "op": "blend",
+            "base": "hills",
+            "over": "low"
+          },
+          {
+            "id": "air",
+            "op": "paint",
+            "color": "#03151e",
+            "alpha": "0.97*smooth(0.56,0.83,x)*(1-smooth(0.12,0.32,y))+0.6*smooth(0.37,0.5,abs(x-0.5))"
+          },
+          {
+            "id": "print",
+            "op": "blend",
+            "base": "land",
+            "over": "air"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "shan",
+        "kind": "text",
+        "at": [
+          713,
+          104
+        ],
+        "text": "山",
+        "size": 66,
+        "face": "song",
+        "align": "center",
+        "fill": "#fff1c3"
+      }
+    },
+    {
+      "add": {
+        "id": "men",
+        "kind": "text",
+        "at": [
+          713,
+          179
+        ],
+        "text": "门",
+        "size": 66,
+        "face": "song",
+        "align": "center",
+        "fill": "#fff1c3"
+      }
+    },
+    {
+      "add": {
+        "id": "chop",
+        "kind": "rect",
+        "box": [
+          639,
+          56,
+          28,
+          102
+        ],
+        "fill": "#c63a1f"
+      }
+    },
+    {
+      "add": {
+        "id": "t0",
+        "kind": "text",
+        "at": [
+          653,
+          78
+        ],
+        "text": "漓",
+        "size": 18,
+        "face": "song",
+        "align": "center",
+        "fill": "#fff1c3"
+      }
+    },
+    {
+      "add": {
+        "id": "t1",
+        "kind": "text",
+        "at": [
+          653,
+          101
+        ],
+        "text": "江",
+        "size": 18,
+        "face": "song",
+        "align": "center",
+        "fill": "#fff1c3"
+      }
+    },
+    {
+      "add": {
+        "id": "t2",
+        "kind": "text",
+        "at": [
+          653,
+          124
+        ],
+        "text": "興",
+        "size": 18,
+        "face": "song",
+        "align": "center",
+        "fill": "#fff1c3"
+      }
+    },
+    {
+      "add": {
+        "id": "t3",
+        "kind": "text",
+        "at": [
+          653,
+          147
+        ],
+        "text": "坪",
+        "size": 18,
+        "face": "song",
+        "align": "center",
+        "fill": "#fff1c3"
+      }
+    },
+    {
+      "add": {
+        "id": "wire0",
+        "kind": "path",
+        "points": [
+          [
+            0,
+            274.48979591836735
+          ],
+          [
+            800,
+            274.48979591836735
+          ]
+        ],
+        "stroke": "#f9db995c",
+        "weight": 0.7
+      }
+    },
+    {
+      "add": {
+        "id": "tick0",
+        "kind": "path",
+        "points": [
+          [
+            0,
+            274.48979591836735
+          ],
+          [
+            30,
+            274.48979591836735
+          ]
+        ],
+        "stroke": "#f9db99",
+        "weight": 2
+      }
+    },
+    {
+      "add": {
+        "id": "end0",
+        "kind": "path",
+        "points": [
+          [
+            770,
+            274.48979591836735
+          ],
+          [
+            800,
+            274.48979591836735
+          ]
+        ],
+        "stroke": "#f9db99",
+        "weight": 2
+      }
+    },
+    {
+      "add": {
+        "id": "sample0",
+        "kind": "text",
+        "at": [
+          52,
+          266.48979591836735
+        ],
+        "text": "221",
+        "size": 21,
+        "face": "song",
+        "align": "center",
+        "fill": "#fff1c3"
+      }
+    },
+    {
+      "add": {
+        "id": "wire1",
+        "kind": "path",
+        "points": [
+          [
+            0,
+            556.1224489795918
+          ],
+          [
+            800,
+            556.1224489795918
+          ]
+        ],
+        "stroke": "#f9db995c",
+        "weight": 0.7
+      }
+    },
+    {
+      "add": {
+        "id": "tick1",
+        "kind": "path",
+        "points": [
+          [
+            0,
+            556.1224489795918
+          ],
+          [
+            30,
+            556.1224489795918
+          ]
+        ],
+        "stroke": "#f9db99",
+        "weight": 2
+      }
+    },
+    {
+      "add": {
+        "id": "end1",
+        "kind": "path",
+        "points": [
+          [
+            770,
+            556.1224489795918
+          ],
+          [
+            800,
+            556.1224489795918
+          ]
+        ],
+        "stroke": "#f9db99",
+        "weight": 2
+      }
+    },
+    {
+      "add": {
+        "id": "sample1",
+        "kind": "text",
+        "at": [
+          52,
+          548.1224489795918
+        ],
+        "text": "17",
+        "size": 21,
+        "face": "song",
+        "align": "center",
+        "fill": "#fff1c3"
+      }
+    }
+  ]
+}

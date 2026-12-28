@@ -1,0 +1,187 @@
+{
+  "doc": "sun-moon",
+  "base": 0,
+  "page": {
+    "size": [
+      1240,
+      910
+    ],
+    "paper": "#FAF6EB"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "relief",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N23_00_E120_00_DEM.tif",
+        "box": [
+          214,
+          50,
+          810,
+          810
+        ],
+        "crop": [
+          0.885,
+          0.1111111111111111,
+          0.07388888888888889,
+          0.0675
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "lift": 1.55,
+            "penumbra": 50,
+            "samples": 48,
+            "azimuth": 311,
+            "altitude": 38
+          },
+          {
+            "id": "lake",
+            "op": "calc",
+            "value": "smooth(0.29,0.58,blur(where(abs(z-747)<0.05,1,0),3))"
+          },
+          {
+            "id": "rim",
+            "op": "calc",
+            "value": "sqrt((x-0.5)*(x-0.5)+(y-0.5)*(y-0.5))"
+          },
+          {
+            "id": "hatch",
+            "op": "calc",
+            "value": "smooth(0.17,0.92,sin((y+0.07*blur(height,4)+0.12*x)*940))"
+          },
+          {
+            "id": "print",
+            "op": "calc",
+            "value": "(sun_luma-0.5)*1.34+0.36+0.105*hatch+0.065*noise(555,172)"
+          },
+          {
+            "id": "clay",
+            "op": "paint",
+            "value": "print",
+            "ramp": [
+              [
+                0,
+                "#4D111E"
+              ],
+              [
+                0.25,
+                "#911C26"
+              ],
+              [
+                0.45,
+                "#D63221"
+              ],
+              [
+                0.62,
+                "#EB512D"
+              ],
+              [
+                0.84,
+                "#FF9773"
+              ],
+              [
+                1,
+                "#FFD4AA"
+              ]
+            ],
+            "alpha": "(1-smooth(0.489,0.49,rim))*(1-lake)"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "a1",
+        "kind": "text",
+        "at": [
+          118,
+          219
+        ],
+        "text": "日",
+        "size": 65,
+        "face": "song",
+        "track": 0,
+        "align": "center",
+        "fill": "#321D22"
+      }
+    },
+    {
+      "add": {
+        "id": "a2",
+        "kind": "text",
+        "at": [
+          118,
+          296
+        ],
+        "text": "月",
+        "size": 65,
+        "face": "song",
+        "track": 0,
+        "align": "center",
+        "fill": "#321D22"
+      }
+    },
+    {
+      "add": {
+        "id": "a3",
+        "kind": "text",
+        "at": [
+          118,
+          373
+        ],
+        "text": "潭",
+        "size": 65,
+        "face": "song",
+        "track": 0,
+        "align": "center",
+        "fill": "#321D22"
+      }
+    },
+    {
+      "add": {
+        "id": "mark",
+        "kind": "dot",
+        "at": [
+          118,
+          426
+        ],
+        "radius": 6,
+        "fill": "#C7321E"
+      }
+    },
+    {
+      "add": {
+        "id": "a5",
+        "kind": "text",
+        "at": [
+          1120,
+          740
+        ],
+        "text": "南投 · 鱼池",
+        "size": 19,
+        "face": "song",
+        "track": 2,
+        "align": "center",
+        "fill": "#321D22"
+      }
+    },
+    {
+      "add": {
+        "id": "a6",
+        "kind": "text",
+        "at": [
+          1120,
+          770
+        ],
+        "text": "120°55′50″ E",
+        "size": 15,
+        "face": "hei",
+        "track": 0,
+        "align": "center",
+        "fill": "#321D22"
+      }
+    }
+  ]
+}
