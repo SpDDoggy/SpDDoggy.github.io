@@ -1036,46 +1036,100 @@ function readRecipe(w){
  }).finally(()=>pending.delete(w.id));
  pending.set(w.id,request);
 }
-// Keep the opening spread. Use intrinsic ratios for every subsequent row.
-const opening=4;
-const narrow=matchMedia('(max-width:700px)');
-const ratio=w=>w.width/w.height;
-const tiles=works.map((w,i)=>{
- const tile=document.createElement('button'),img=new Image();
+// Keep the DOM and keyboard order identical to the print catalog.
+const tiles=works.map((work,index)=>{
+ const tile=document.createElement('button');
+ const image=new Image(work.width,work.height);
+ tile.type='button';
  tile.className='tile';
- if(i>=opening){img.loading='lazy';img.decoding='async'}
- img.src=new URL(w.preview,root);img.width=w.width;img.height=w.height;img.style.viewTransitionName='art-'+i;
- tile.style.setProperty('--ratio',String(ratio(w)));
- tile.append(img);tile.onclick=()=>openWork(i);return tile;
+ if(index>=10)image.loading='lazy';
+ image.src=new URL(work.preview,root);
+ image.style.viewTransitionName='art-'+index;
+ tile.append(image);
+ tile.onclick=()=>openWork(index);
+ return tile;
 });
-function arrangeWall(){
- const focus=wall.contains(document.activeElement)?document.activeElement:null;
- const fragment=document.createDocumentFragment();
- fragment.append(...tiles.slice(0,opening));
- const count=tiles.length-opening;
- // With an odd number, let the narrowest compatible trio share a row.
- // Every index before it must be part of a pair.
- let trio=-1;
- if(narrow.matches && count%2===1){
-  let smallest=Infinity;
-  for(let start=opening;start+2<tiles.length;start+=2){
-   const total=ratio(works[start])+ratio(works[start+1])+ratio(works[start+2]);
-   if(total<smallest){trio=start;smallest=total}
-  }
+wall.append(...tiles);
+
+const H=(...items)=>({axis:'x',items});
+const V=(...items)=>({axis:'y',items});
+const first=H(1,V(H(2,3),4));
+const desktop=[
+ H(first,V(H(5,6),H(7,8)),9),
+ H(V(H(10,11),12),V(H(13,14),H(15,16)),17),
+ H(18,V(19,H(20,21)),22,V(H(23,24),25)),
+ H(26,V(H(27,28),H(29,30)),31)
+];
+const small=[
+ first,H(5,6,7),H(V(8,9),10),H(11,12,13),
+ H(14,V(15,16)),H(17,18),H(V(19,20),21),
+ H(22,23,24),H(25,V(26,H(27,28))),H(29,30,31)
+];
+const tablet=[first,H(5,6,7,8),H(9,V(10,11),12),H(13,14,15,16),H(17,18,V(19,H(20,21))),H(22,23,24),H(V(25,26),27,28),H(29,30,31)];
+
+// For a group of untrimmed images, width = ratio * height + offset.
+// Adding a horizontal gutter increases width; a vertical one reduces the usable height.
+function measure(tree,gap){
+ if(typeof tree==='number'){
+  const work=works[tree-1];
+  return {ratio:work.width/work.height,offset:0,tile:tiles[tree-1]};
  }
- for(let start=opening;start<tiles.length;){
-  const row=document.createElement('div');
-  row.className='print-row';
-  const length=narrow.matches?(start===trio?3:2):(tiles.length-start===4?2:3);
-  row.append(...tiles.slice(start,start+length));
-  fragment.append(row);
-  start+=length;
+ const children=tree.items.map(item=>measure(item,gap));
+ const gutters=gap*(children.length-1);
+ if(tree.axis==='x'){
+  const ratio=children.reduce((total,c)=>total+c.ratio,0);
+  const offset=children.reduce((total,c)=>total+c.offset,gutters);
+  return {axis:tree.axis,children,ratio,offset};
  }
- wall.replaceChildren(fragment);
- if(focus)focus.focus({preventScroll:true});
+ const ratio=1/children.reduce((total,c)=>total+1/c.ratio,0);
+ const offset=ratio*children.reduce((total,c)=>total+c.offset/c.ratio,-gutters);
+ return {axis:tree.axis,children,ratio,offset};
 }
+
+function place(node,x,y,width,height,gap){
+ if(node.tile){
+  Object.assign(node.tile.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});
+  return;
+ }
+ const across=node.axis==='x';
+ for(const child of node.children){
+  const w=across?child.ratio*height+child.offset:width;
+  const h=across?height:(width-child.offset)/child.ratio;
+  place(child,x,y,w,h,gap);
+  if(across)x+=w+gap;
+  else y+=h+gap;
+ }
+}
+
+function arrangeWall(){
+ if(wall.hidden)return;
+ const width=wall.getBoundingClientRect().width;
+ if(!width)return;
+ const gap=parseFloat(getComputedStyle(wall).columnGap);
+ const groups=width<550?small:width<900?tablet:desktop;
+ let top=0;
+ function add(group,limit=width){
+  const node=measure(group,gap);
+  const h=(limit-node.offset)/node.ratio;
+  place(node,(width-limit)/2,top,limit,h,gap);
+  top+=h+gap;
+ }
+ const curated=31;
+ if(tiles.length>=curated)groups.forEach(group=>add(group));
+ // Balance any later additions over as few rows as possible without a lone oversized last image.
+ const start=tiles.length>=curated?curated:0;
+ const capacity=width<550?3:width<900?4:6;
+ for(let i=start;i<tiles.length;){
+  const remaining=tiles.length-i;
+  const count=Math.ceil(remaining/Math.ceil(remaining/capacity));
+  const row=H(...Array.from({length:count},(_,n)=>i+n+1));
+  add(row,Math.min(width,(width+gap)*count/capacity-gap));
+  i+=count;
+ }
+ wall.style.height=Math.max(0,top-gap)+'px';
+}
+new ResizeObserver(arrangeWall).observe(wall);
 arrangeWall();
-narrow.addEventListener('change',arrangeWall);
 function resetCopy(){clearTimeout(copyTimer);copy.querySelector('span').textContent=language()==='zh'?(mode==='exact'?'复制完整指令':'复制提示词'):(mode==='exact'?'Copy full command':'Copy prompt')}
 function render(){
  const w=works[current],zh=language()==='zh',url=new URL(w.image,root).href;
@@ -1122,7 +1176,7 @@ function exit(fromHistory=false){
  if(!fromHistory)history.replaceState(null,'',location.pathname+location.search);
  if(dialog.open)dialog.close();
  animate(()=>{
-  tiles[current].append(canvas.firstChild);stage.hidden=true;document.body.classList.remove('viewing');$('.mast').hidden=false;wall.hidden=false;
+  tiles[current].append(canvas.firstChild);stage.hidden=true;document.body.classList.remove('viewing');$('.mast').hidden=false;wall.hidden=false;arrangeWall();
   window.scrollTo({top:scrollOrigin,behavior:'instant'});tiles[origin].focus({preventScroll:true});setTimeout(()=>{if(stage.hidden)scrollTo({top:scrollOrigin,behavior:'instant'})},70)
  },true)
 }
