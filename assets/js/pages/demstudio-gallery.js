@@ -1,5 +1,5 @@
 import { initializeDisplayPreferences } from "../components/display-preferences.js?v=20261227-4";
-import { works } from "../data/demstudio-gallery.js?v=20261228-27";
+import { works } from "../data/demstudio-gallery.js?v=20261228-world11";
 initializeDisplayPreferences();
 const jobs={
   "summit": {
@@ -1005,7 +1005,8 @@ function promptFor(w){
   const text=zh?
    '在 DEMStudio 0.4.0 制图原型 MCP 新会话中，确认支持 source-rgb。使用 Copernicus GLO-30 原始瓦片 '+w.dem+'，把下方 JSON 的 source 文件名替换为该瓦片的本机绝对路径，保留原始裁区。缺少原始数据时先报告缺项。调用 figure_edit，再以 doc='+w.id+'、返回的 rev 和 edge='+edge+' 调用 figure_export，使用 figure_save 将 PNG 另存为新文件。核对尺寸 '+sz+'。':
    'Start a fresh DEMStudio 0.4.0 figure MCP session with source-rgb support. Use the original Copernicus GLO-30 tile '+w.dem+'. Replace the source filename in the JSON with the absolute local path to this tile. Keep the crop. Report missing data before proceeding. Send the JSON to figure_edit. Call figure_export with doc='+w.id+', the returned rev and edge='+edge+'. Use figure_save to write a new PNG. Check its dimensions: '+sz+'.';
-  return text+'\n\n'+JSON.stringify(jobs[w.id],null,2);
+  const extra=w.aux?(zh?'另需配准栅格 '+w.aux+'，同时替换其本机路径。制备方法见 prints/credits.txt。':'Also supply the aligned raster '+w.aux+' and replace its local path. See prints/credits.txt for preparation.'):'';
+  return text+(extra?'\n'+extra:'')+'\n\n'+JSON.stringify(jobs[w.id],null,2);
  }
  const part=zh?'在新的 DEMStudio 制图原型 MCP 会话中，用 figure_context 核对已登记数据源和字体。将下方 JSON 原样作为 figure_edit 参数。再调用 figure_export，doc 取 '+w.id+'，rev 取编辑回执，edge 为 3000，delivery 为 full。检查 issues 为空，保存返回的 PNG，尺寸应为 '+sz+'。若缺少原始资源，先报告缺项，不替换数据。':'Start a fresh DEMStudio figure prototype MCP session. Check registered sources and fonts with figure_context. Send the JSON below unchanged to figure_edit. Call figure_export with doc '+w.id+', returned rev, edge 3000 and delivery full. Check for empty issues and save the returned PNG at '+sz+'. Report missing assets instead of substituting them.';
  return part+'\n\n'+JSON.stringify(jobs[w.id],null,2);
@@ -1114,8 +1115,16 @@ function arrangeWall(){
   place(node,(width-limit)/2,top,limit,h,gap);
   top+=h+gap;
  }
- const curated=31;
- if(tiles.length>=curated)groups.forEach(group=>add(group));
+ const curated=42;
+ if(tiles.length>=curated){
+  groups.forEach(group=>add(group));
+  const straits=H(V(32,34),33);
+  const rivers=H(35,36,37);
+  const fogo=H(38,39,40);
+  const maui=H(41,42);
+  if(width>=900){add(H(straits,rivers));add(H(fogo,maui))}
+  else {add(straits);add(rivers);add(fogo);add(maui)}
+ }
  // Balance any later additions over as few rows as possible without a lone oversized last image.
  const start=tiles.length>=curated?curated:0;
  const capacity=width<550?3:width<900?4:6;

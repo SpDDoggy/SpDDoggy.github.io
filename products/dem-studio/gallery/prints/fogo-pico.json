@@ -1,0 +1,279 @@
+{
+  "doc": "fogo-pico",
+  "base": 0,
+  "page": {
+    "size": [
+      1100,
+      1340
+    ],
+    "paper": "#291c25"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "land",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N14_00_W025_00_DEM.tif",
+        "crop": [
+          0.5940010564144057,
+          0.001731774264382549,
+          0.10227566494896646,
+          0.09881422924901187
+        ],
+        "box": [
+          0,
+          0,
+          1100,
+          1340
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "lift": 1.5,
+            "pitch": 36,
+            "yaw": 164,
+            "projection": "perspective",
+            "cameraDistance": 8.5,
+            "fieldOfView": 38,
+            "azimuth": 95,
+            "altitude": 17,
+            "skyModel": "atmosphere"
+          },
+          {
+            "id": "clean",
+            "op": "filter",
+            "mode": "denoise",
+            "src": "sun",
+            "amount": 0.87
+          },
+          {
+            "id": "grade",
+            "op": "paint",
+            "value": ".79*blur(clean_luma,1)+.14*sun_z01+.045*noise(810,14)",
+            "ramp": [
+              [
+                0,
+                "#140f20"
+              ],
+              [
+                0.22,
+                "#331927"
+              ],
+              [
+                0.33,
+                "#4b182d"
+              ],
+              [
+                0.45,
+                "#7a2332"
+              ],
+              [
+                0.56,
+                "#cc5c31"
+              ],
+              [
+                0.76,
+                "#ffc764"
+              ],
+              [
+                0.95,
+                "#fff3c2"
+              ]
+            ]
+          },
+          {
+            "id": "cloud",
+            "op": "air",
+            "view": "sun",
+            "src": "grade",
+            "sky": "#eeb66b",
+            "haze": "#f8bc70",
+            "fog": 0.13,
+            "mist": 0.15,
+            "seed": 11
+          },
+          {
+            "id": "houses",
+            "op": "raster",
+            "source": "survey.tif",
+            "band": 1
+          },
+          {
+            "id": "spot",
+            "op": "drape",
+            "view": "sun",
+            "src": "houses"
+          },
+          {
+            "id": "place",
+            "op": "paint",
+            "color": "#fff5ca",
+            "alpha": "spot"
+          },
+          {
+            "id": "placed",
+            "op": "blend",
+            "base": "cloud",
+            "over": "place"
+          },
+          {
+            "id": "horizon",
+            "op": "paint",
+            "value": "y+.012*noise(700,4)",
+            "ramp": [
+              [
+                0,
+                "#fff5d5"
+              ],
+              [
+                0.35,
+                "#f6b143"
+              ],
+              [
+                0.55,
+                "#be4b30"
+              ],
+              [
+                0.79,
+                "#371628"
+              ],
+              [
+                1,
+                "#1c1320"
+              ]
+            ],
+            "alpha": "max(1-sun_hit,smooth(.69,.99,y))"
+          },
+          {
+            "id": "poster",
+            "op": "blend",
+            "base": "placed",
+            "over": "horizon"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "act",
+        "kind": "text",
+        "text": "CHÃ   DAS   CALDEIRAS",
+        "at": [
+          550,
+          74
+        ],
+        "align": "center",
+        "size": 21,
+        "face": "gill",
+        "fill": "#291c25",
+        "track": 6
+      }
+    },
+    {
+      "add": {
+        "id": "heading",
+        "kind": "text",
+        "text": "O Pico",
+        "at": [
+          550,
+          200
+        ],
+        "align": "center",
+        "size": 129,
+        "face": "modern",
+        "fill": "#291c25",
+        "track": 0,
+        "italic": true
+      }
+    },
+    {
+      "add": {
+        "id": "bottom",
+        "kind": "text",
+        "text": "PORTELA     /     ILHA  DO  FOGO",
+        "at": [
+          550,
+          1283
+        ],
+        "align": "center",
+        "size": 21,
+        "face": "gill",
+        "fill": "#f6edd9",
+        "track": 5
+      }
+    },
+    {
+      "add": {
+        "id": "orn0",
+        "kind": "path",
+        "points": [
+          [
+            212,
+            65
+          ],
+          [
+            318,
+            65
+          ]
+        ],
+        "stroke": "#cb9650",
+        "weight": 1.5
+      }
+    },
+    {
+      "add": {
+        "id": "orn1",
+        "kind": "path",
+        "points": [
+          [
+            782,
+            65
+          ],
+          [
+            888,
+            65
+          ]
+        ],
+        "stroke": "#cb9650",
+        "weight": 1.5
+      }
+    },
+    {
+      "add": {
+        "id": "orn2",
+        "kind": "path",
+        "points": [
+          [
+            167,
+            1276
+          ],
+          [
+            273,
+            1276
+          ]
+        ],
+        "stroke": "#cb9650",
+        "weight": 1.5
+      }
+    },
+    {
+      "add": {
+        "id": "orn3",
+        "kind": "path",
+        "points": [
+          [
+            827,
+            1276
+          ],
+          [
+            933,
+            1276
+          ]
+        ],
+        "stroke": "#cb9650",
+        "weight": 1.5
+      }
+    }
+  ]
+}

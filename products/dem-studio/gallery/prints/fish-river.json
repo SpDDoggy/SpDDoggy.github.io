@@ -1,0 +1,158 @@
+{
+  "doc": "fish-river",
+  "base": 0,
+  "page": {
+    "size": [
+      1100,
+      1270
+    ],
+    "paper": "#f3e7ca"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "land",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_S28_00_E017_00_DEM.tif",
+        "crop": [
+          0.5827993098308196,
+          0.5788862837864822,
+          0.02087915811613234,
+          0.01850521020481495
+        ],
+        "box": [
+          45,
+          45,
+          1010,
+          1010
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "lift": 1.32,
+            "azimuth": 316,
+            "altitude": 36,
+            "skyModel": "atmosphere"
+          },
+          {
+            "id": "clean",
+            "op": "filter",
+            "mode": "denoise",
+            "src": "sun",
+            "amount": 0.85
+          },
+          {
+            "id": "rust",
+            "op": "paint",
+            "value": "0.52*height + 0.66*blur(clean_luma,7) + 0.035*sin(blur(z,4)*0.19)+0.04*noise(620,12)",
+            "ramp": [
+              [
+                0,
+                "#160f24"
+              ],
+              [
+                0.25,
+                "#281c30"
+              ],
+              [
+                0.4,
+                "#532533"
+              ],
+              [
+                0.57,
+                "#a33826"
+              ],
+              [
+                0.73,
+                "#df602b"
+              ],
+              [
+                0.88,
+                "#ef9a4b"
+              ],
+              [
+                1.1,
+                "#f8d996"
+              ]
+            ]
+          },
+          {
+            "id": "glow",
+            "op": "paint",
+            "value": "z+10*y",
+            "ramp": [
+              [
+                370,
+                "#ffffe2"
+              ],
+              [
+                392,
+                "#ffedaf"
+              ],
+              [
+                401,
+                "#ffba4d"
+              ],
+              [
+                407,
+                "#dd5c20"
+              ]
+            ],
+            "alpha": "1-smooth(395,404,z+10*y)"
+          },
+          {
+            "id": "stream",
+            "op": "blend",
+            "base": "rust",
+            "over": "glow"
+          },
+          {
+            "id": "engrave",
+            "op": "paint",
+            "color": "#ffe0a0",
+            "alpha": ".36*(1-smooth(.017,.052,abs(fract(blur(z,4)/25)-.5)))*smooth(408,506,z)"
+          },
+          {
+            "id": "plate",
+            "op": "blend",
+            "base": "stream",
+            "over": "engrave"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "name",
+        "kind": "text",
+        "at": [
+          550,
+          1158
+        ],
+        "text": "Fish River",
+        "size": 90,
+        "face": "times",
+        "fill": "#522022",
+        "track": 2,
+        "align": "center"
+      }
+    },
+    {
+      "add": {
+        "id": "place",
+        "kind": "text",
+        "at": [
+          550,
+          1212
+        ],
+        "text": "HOBAS    /    NAMIBIA",
+        "size": 19,
+        "face": "gill",
+        "fill": "#522022",
+        "track": 6,
+        "align": "center"
+      }
+    }
+  ]
+}

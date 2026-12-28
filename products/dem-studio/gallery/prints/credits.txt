@@ -44,3 +44,32 @@ Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defe
 《一角陆地，替远方做了一件小事》灯质参考航港局《灯标列表》P4602。光束及船影为艺术表现。
 《一叶漓江》的水系由地形推算。水岸、河宽与色带为制图表达，不用于测量或导航。
 Beacon characteristic from the Maritime and Port Bureau light list, P4602. The beam and boat are illustrative. Drainage in A Leaf of the Li River is derived from terrain. These prints are not for navigation.
+
+一水，两界 · Garis Wallace　Copernicus GLO-30 · S09E115
+迈云岛的两岸 · Bāb al-Mandab　Copernicus GLO-30 · N12E043
+金门，半道留白 · Golden Gate　Copernicus GLO-30 · N37W123
+水走后，弯还在 · Fish River　Copernicus GLO-30 · S28E017
+乌鲁班巴河 · Urubamba　Copernicus GLO-30 · S14W073
+肩上的路 · The Carry　Copernicus GLO-30 · N34W108
+种下去的灰 · A Terra　Copernicus GLO-30 · N14W025 · EMSR111
+抬头见山 · O Pico　Copernicus GLO-30 · N14W025 · EMSR111
+覆下来的火 · A Lava　Copernicus GLO-30 · N14W025 · EMSR111
+日之屋的肩头 · Haleakalā　Copernicus GLO-30 · N20W157 · Rainfall Atlas of Hawaiʻi
+迎风，布未干 · Ua　Copernicus GLO-30 · N20W157 · Rainfall Atlas of Hawaiʻi
+
+Copernicus DEM GLO-30
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.
+
+福戈岛 · Fogo
+Copernicus Emergency Management Service (© European Union, 2014), EMSR111, Detail01 MONIT14 v3. Settlement data include © OpenStreetMap contributors.
+https://mapping.emergency.copernicus.eu/activations/EMSR111/
+https://www.openstreetmap.org/copyright
+survey.tif · EPSG:32626, 3000 × 3000, upper left (777000, 1661000), 4 m, uint8. Rasterize to four 0/1 bands with pixel-centre inclusion. Band 1: BuiltUp feature of settlements_poly_grading containing the Portela settlements_point. Bands 2–4: crisis_information_poly with txt MONIT03, MONIT04, MONIT14 respectively. The village point and the lava extents are cartographic interpretations of emergency mapping.
+
+茂宜岛 · Maui
+Giambelluca et al. (2013), Online Rainfall Atlas of Hawaiʻi, University of Hawaiʻi at Mānoa. doi:10.1175/BAMS-D-11-00228.1
+https://atlas.uhtapis.org/rainfall/assets/files/GISLayers/MauiRFGrids_mm.zip
+Maui-1978-2007.tif · Convert rf_mm_ma_ann/hdr.adf to a single-band float32 GeoTIFF with the original CRS, extent and resolution, NoData −9999. The needle marks are symbolic. The Ua value is the median annual rainfall estimate for the sampled elevation band.
+
+河谷着色、海岸线、飞鸟和针脚均含艺术概化。金门标距仅对应图中选点。
+Valleys, shores, birds and stitch marks are generalized. The Golden Gate dimension refers to the two marked points.

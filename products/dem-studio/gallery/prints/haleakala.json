@@ -1,0 +1,544 @@
+{
+  "doc": "haleakala",
+  "base": 0,
+  "page": {
+    "size": [
+      1200,
+      1200
+    ],
+    "paper": "#fff0c2"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "maui",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N20_00_W157_00_DEM.tif",
+        "crop": [
+          0.5820313000320205,
+          0.13293443326546092,
+          0.3362151777137368,
+          0.31440891124685594
+        ],
+        "box": [
+          -258,
+          -75,
+          1716,
+          1716
+        ],
+        "steps": [
+          {
+            "id": "wet",
+            "op": "raster",
+            "source": "Maui-1978-2007.tif",
+            "band": 1,
+            "resample": "bilinear",
+            "fill": 0
+          },
+          {
+            "id": "tint",
+            "op": "paint",
+            "value": "wet",
+            "ramp": [
+              [
+                0,
+                "#b86d46"
+              ],
+              [
+                600,
+                "#ffb654"
+              ],
+              [
+                950,
+                "#dd7354"
+              ],
+              [
+                1600,
+                "#a56b74"
+              ],
+              [
+                2200,
+                "#409992"
+              ],
+              [
+                5000,
+                "#59cbad"
+              ],
+              [
+                9400,
+                "#93d4b9"
+              ]
+            ]
+          },
+          {
+            "id": "day",
+            "op": "render",
+            "texture": "tint",
+            "azimuth": 82,
+            "altitude": 15,
+            "lift": 2.6,
+            "skyModel": "atmosphere",
+            "surface": "bicubic",
+            "skyColor": "#b6d7ff",
+            "sunColor": "#ffdab5",
+            "pitch": 19,
+            "yaw": 128,
+            "projection": "perspective",
+            "fieldOfView": 31,
+            "cameraDistance": 10,
+            "skyIntensity": 68,
+            "sunIntensity": 169,
+            "exposure": 1.12
+          },
+          {
+            "id": "airlight",
+            "op": "air",
+            "src": "day",
+            "view": "day",
+            "sky": "#f4c580",
+            "haze": "#ebbea0",
+            "fog": 0.18,
+            "mist": 0.11,
+            "seed": 83
+          },
+          {
+            "id": "skyglow",
+            "op": "paint",
+            "value": "y+.012*noise(83,9)+.025*noise(9,7)",
+            "ramp": [
+              [
+                0,
+                "#101e3c"
+              ],
+              [
+                0.12,
+                "#3f4560"
+              ],
+              [
+                0.24,
+                "#cd716e"
+              ],
+              [
+                0.34,
+                "#ffa45e"
+              ],
+              [
+                0.44,
+                "#ffe599"
+              ],
+              [
+                0.56,
+                "#ffeec4"
+              ],
+              [
+                1,
+                "#f08154"
+              ]
+            ],
+            "alpha": "1-day_hit"
+          },
+          {
+            "id": "airlightskyglow",
+            "op": "blend",
+            "base": "airlight",
+            "over": "skyglow",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "tie0",
+        "kind": "path",
+        "points": [
+          [
+            504,
+            88
+          ],
+          [
+            509,
+            80
+          ],
+          [
+            514,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie1",
+        "kind": "path",
+        "points": [
+          [
+            517,
+            88
+          ],
+          [
+            522,
+            80
+          ],
+          [
+            527,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie2",
+        "kind": "path",
+        "points": [
+          [
+            530,
+            88
+          ],
+          [
+            535,
+            80
+          ],
+          [
+            540,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie3",
+        "kind": "path",
+        "points": [
+          [
+            543,
+            88
+          ],
+          [
+            548,
+            80
+          ],
+          [
+            553,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie4",
+        "kind": "path",
+        "points": [
+          [
+            556,
+            88
+          ],
+          [
+            561,
+            80
+          ],
+          [
+            566,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie5",
+        "kind": "path",
+        "points": [
+          [
+            569,
+            88
+          ],
+          [
+            574,
+            80
+          ],
+          [
+            579,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie6",
+        "kind": "path",
+        "points": [
+          [
+            582,
+            88
+          ],
+          [
+            587,
+            80
+          ],
+          [
+            592,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie7",
+        "kind": "path",
+        "points": [
+          [
+            595,
+            88
+          ],
+          [
+            600,
+            80
+          ],
+          [
+            605,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie8",
+        "kind": "path",
+        "points": [
+          [
+            608,
+            88
+          ],
+          [
+            613,
+            80
+          ],
+          [
+            618,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie9",
+        "kind": "path",
+        "points": [
+          [
+            621,
+            88
+          ],
+          [
+            626,
+            80
+          ],
+          [
+            631,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie10",
+        "kind": "path",
+        "points": [
+          [
+            634,
+            88
+          ],
+          [
+            639,
+            80
+          ],
+          [
+            644,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie11",
+        "kind": "path",
+        "points": [
+          [
+            647,
+            88
+          ],
+          [
+            652,
+            80
+          ],
+          [
+            657,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie12",
+        "kind": "path",
+        "points": [
+          [
+            660,
+            88
+          ],
+          [
+            665,
+            80
+          ],
+          [
+            670,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie13",
+        "kind": "path",
+        "points": [
+          [
+            673,
+            88
+          ],
+          [
+            678,
+            80
+          ],
+          [
+            683,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "tie14",
+        "kind": "path",
+        "points": [
+          [
+            686,
+            88
+          ],
+          [
+            691,
+            80
+          ],
+          [
+            696,
+            88
+          ]
+        ],
+        "stroke": "#fff0c2",
+        "weight": 1,
+        "close": true,
+        "fill": "#fff0c2"
+      }
+    },
+    {
+      "add": {
+        "id": "label",
+        "kind": "text",
+        "at": [
+          600,
+          253
+        ],
+        "text": "Haleakalā",
+        "fill": "#fff0c2",
+        "size": 147,
+        "face": "times",
+        "track": 2,
+        "align": "center",
+        "italic": true
+      }
+    },
+    {
+      "add": {
+        "id": "sub",
+        "kind": "text",
+        "at": [
+          600,
+          327
+        ],
+        "text": "M A U I",
+        "fill": "#fff0c2",
+        "size": 22,
+        "face": "gill",
+        "track": 6,
+        "align": "center"
+      }
+    }
+  ]
+}

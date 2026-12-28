@@ -1,0 +1,154 @@
+{
+  "doc": "acoma-carry",
+  "base": 0,
+  "page": {
+    "size": [
+      1040,
+      1270
+    ],
+    "paper": "#f7efda"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "rock",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N34_00_W108_00_DEM.tif",
+        "crop": [
+          0.40649546210329673,
+          0.09373719934523753,
+          0.022452853571178495,
+          0.018415379087315845
+        ],
+        "box": [
+          20,
+          112,
+          1000,
+          1000
+        ],
+        "steps": [
+          {
+            "id": "paper",
+            "op": "paint",
+            "color": "#f7efda"
+          },
+          {
+            "id": "orb",
+            "op": "paint",
+            "color": "#cf4827",
+            "alpha": "1-smooth(.206,.207,sqrt((x-.5)*(x-.5)+(y-.333)*(y-.333)))"
+          },
+          {
+            "id": "dawn",
+            "op": "blend",
+            "base": "paper",
+            "over": "orb",
+            "opacity": 1
+          },
+          {
+            "id": "slices",
+            "op": "plate",
+            "mode": "profiles",
+            "field": "z",
+            "axis": "x",
+            "count": 56,
+            "range": [
+              1903,
+              2005
+            ],
+            "reverse": true,
+            "rise": 0.39,
+            "spread": 0.54,
+            "back": "#df9859",
+            "front": "#2b1c24",
+            "width": 1.0,
+            "color": "#ffdf9f",
+            "highlight": [
+              1980,
+              2005
+            ],
+            "accent": "#fff6df"
+          },
+          {
+            "id": "art",
+            "op": "blend",
+            "base": "dawn",
+            "over": "slices",
+            "opacity": 1
+          },
+          {
+            "id": "outer",
+            "op": "paint",
+            "color": "#f7efda",
+            "alpha": "smooth(0.471,0.472,sqrt((x-.5)*(x-.5)+(y-.5)*(y-.5)))"
+          },
+          {
+            "id": "framed",
+            "op": "blend",
+            "base": "art",
+            "over": "outer",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "pueblo",
+        "kind": "text",
+        "at": [
+          520,
+          91
+        ],
+        "text": "ACOMA",
+        "size": 25,
+        "face": "gill",
+        "track": 10,
+        "fill": "#302023",
+        "align": "center",
+        "bold": true
+      }
+    },
+    {
+      "add": {
+        "id": "num0",
+        "kind": "dot",
+        "at": [
+          511.0,
+          1135
+        ],
+        "radius": 5.8,
+        "fill": "#cf4827"
+      }
+    },
+    {
+      "add": {
+        "id": "num1",
+        "kind": "dot",
+        "at": [
+          529.0,
+          1135
+        ],
+        "radius": 5.8,
+        "fill": "#cf4827"
+      }
+    },
+    {
+      "add": {
+        "id": "title",
+        "kind": "text",
+        "at": [
+          520,
+          1214
+        ],
+        "text": "THE CARRY",
+        "size": 62,
+        "face": "gill",
+        "track": 3,
+        "fill": "#302023",
+        "align": "center",
+        "bold": true
+      }
+    }
+  ]
+}

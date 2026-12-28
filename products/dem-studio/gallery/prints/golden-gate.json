@@ -1,0 +1,264 @@
+{
+  "doc": "golden-gate",
+  "base": 0,
+  "page": {
+    "size": [
+      1300,
+      780
+    ],
+    "paper": "#f5f2e8"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "coast",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N37_00_W123_00_DEM.tif",
+        "crop": [
+          0.44822169134325346,
+          0.14510475306423923,
+          0.14783439509127738,
+          0.07006827164929931
+        ],
+        "box": [
+          0,
+          0,
+          1300,
+          780
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "lift": 2.3,
+            "azimuth": 294,
+            "altitude": 22,
+            "skyModel": "atmosphere",
+            "materialColor": "#96b8ac",
+            "surface": "bicubic"
+          },
+          {
+            "id": "air",
+            "op": "filter",
+            "mode": "denoise",
+            "src": "sun",
+            "amount": 0.82
+          },
+          {
+            "id": "toner",
+            "op": "paint",
+            "value": "air_luma+0.03*noise(920,33)+0.12*height",
+            "ramp": [
+              [
+                0,
+                "#092537"
+              ],
+              [
+                0.32,
+                "#123945"
+              ],
+              [
+                0.53,
+                "#426b69"
+              ],
+              [
+                0.75,
+                "#95b6a4"
+              ],
+              [
+                1,
+                "#ffe2a8"
+              ]
+            ]
+          },
+          {
+            "id": "hills",
+            "op": "blend",
+            "base": "air",
+            "over": "toner",
+            "opacity": 0.71
+          },
+          {
+            "id": "mist",
+            "op": "paint",
+            "value": "distance(z>1)+noise(1000,4)*3",
+            "ramp": [
+              [
+                0,
+                "#93b1ac"
+              ],
+              [
+                3,
+                "#c3d4c9"
+              ],
+              [
+                18,
+                "#e6eae0"
+              ],
+              [
+                46,
+                "#f5f2e8"
+              ]
+            ],
+            "alpha": "1-smooth(0.2,1.8,z)"
+          },
+          {
+            "id": "tide",
+            "op": "blend",
+            "base": "hills",
+            "over": "mist"
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "point0",
+        "kind": "dot",
+        "at": [
+          634.1165413533835,
+          320.35714285714283
+        ],
+        "radius": 9,
+        "fill": "#ed4b13",
+        "stroke": "#f5f2e8",
+        "weight": 2
+      }
+    },
+    {
+      "add": {
+        "id": "point1",
+        "kind": "dot",
+        "at": [
+          656.109022556391,
+          493.6904761904762
+        ],
+        "radius": 9,
+        "fill": "#ed4b13",
+        "stroke": "#f5f2e8",
+        "weight": 2
+      }
+    },
+    {
+      "add": {
+        "id": "ray0",
+        "kind": "path",
+        "points": [
+          [
+            634.1165413533835,
+            320.35714285714283
+          ],
+          [
+            641.374060150376,
+            377.5571428571428
+          ]
+        ],
+        "stroke": "#ed4b13",
+        "weight": 2
+      }
+    },
+    {
+      "add": {
+        "id": "ray1",
+        "kind": "path",
+        "points": [
+          [
+            648.8515037593985,
+            436.4904761904762
+          ],
+          [
+            656.109022556391,
+            493.6904761904762
+          ]
+        ],
+        "stroke": "#ed4b13",
+        "weight": 2
+      }
+    },
+    {
+      "add": {
+        "id": "span",
+        "kind": "text",
+        "at": [
+          645,
+          415
+        ],
+        "text": "1.75 km",
+        "size": 23,
+        "track": 1,
+        "fill": "#ed4b13",
+        "face": "gill",
+        "align": "center",
+        "bold": true
+      }
+    },
+    {
+      "add": {
+        "id": "west",
+        "kind": "text",
+        "at": [
+          336,
+          575
+        ],
+        "text": "GOLDEN",
+        "size": 89,
+        "track": 3,
+        "fill": "#1a393d",
+        "face": "gill",
+        "align": "center",
+        "bold": true
+      }
+    },
+    {
+      "add": {
+        "id": "east",
+        "kind": "text",
+        "at": [
+          1000,
+          243
+        ],
+        "text": "GATE",
+        "size": 89,
+        "track": 3,
+        "fill": "#1a393d",
+        "face": "gill",
+        "align": "center",
+        "bold": true
+      }
+    },
+    {
+      "add": {
+        "id": "ocean",
+        "kind": "text",
+        "at": [
+          336,
+          620
+        ],
+        "text": "PACIFIC OCEAN",
+        "size": 16,
+        "track": 5,
+        "fill": "#ed4b13",
+        "face": "gill",
+        "align": "center",
+        "bold": false
+      }
+    },
+    {
+      "add": {
+        "id": "bay",
+        "kind": "text",
+        "at": [
+          1000,
+          288
+        ],
+        "text": "SAN FRANCISCO BAY",
+        "size": 16,
+        "track": 5,
+        "fill": "#ed4b13",
+        "face": "gill",
+        "align": "center",
+        "bold": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "doc": "fogo-terra",
+  "base": 0,
+  "page": {
+    "size": [
+      1100,
+      1340
+    ],
+    "paper": "#f6edd9"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "ground",
+        "kind": "graph",
+        "box": [
+          77,
+          252,
+          946,
+          946
+        ],
+        "crop": [
+          0.5895787098092371,
+          0.002321641314328979,
+          0.0911203581593037,
+          0.08803449514911967
+        ],
+        "source": "Copernicus_DSM_COG_10_N14_00_W025_00_DEM.tif",
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "lift": 1.5,
+            "azimuth": 297,
+            "altitude": 29,
+            "skyModel": "atmosphere"
+          },
+          {
+            "id": "soft",
+            "op": "filter",
+            "mode": "denoise",
+            "src": "sun",
+            "amount": 0.85
+          },
+          {
+            "id": "vila",
+            "op": "raster",
+            "source": "survey.tif",
+            "band": 1,
+            "resample": "nearest"
+          },
+          {
+            "id": "tone",
+            "op": "calc",
+            "value": "0.78*soft_luma+0.18*height+0.08*noise(800,26)"
+          },
+          {
+            "id": "rock",
+            "op": "paint",
+            "value": "tone",
+            "ramp": [
+              [
+                0,
+                "#131b1c"
+              ],
+              [
+                0.23,
+                "#163837"
+              ],
+              [
+                0.39,
+                "#326153"
+              ],
+              [
+                0.56,
+                "#93aa73"
+              ],
+              [
+                0.77,
+                "#dac383"
+              ],
+              [
+                0.97,
+                "#f9e8b4"
+              ]
+            ]
+          },
+          {
+            "id": "earth",
+            "op": "paint",
+            "value": "tone",
+            "ramp": [
+              [
+                0,
+                "#8c6236"
+              ],
+              [
+                0.5,
+                "#f1bb57"
+              ],
+              [
+                1,
+                "#fff6bd"
+              ]
+            ],
+            "alpha": "smooth(1600,1650,z)*(1-smooth(1800,1860,z))*(1-smooth(6,10,blur(slope,2)))"
+          },
+          {
+            "id": "joined",
+            "op": "blend",
+            "base": "rock",
+            "over": "earth"
+          },
+          {
+            "id": "houses",
+            "op": "paint",
+            "color": "#891c38",
+            "alpha": "vila"
+          },
+          {
+            "id": "placed",
+            "op": "blend",
+            "base": "joined",
+            "over": "houses"
+          }
+        ],
+        "mask": {
+          "kind": "ellipse",
+          "box": [
+            77,
+            252,
+            946,
+            946
+          ]
+        }
+      }
+    },
+    {
+      "add": {
+        "id": "ring0",
+        "kind": "dot",
+        "at": [
+          550,
+          725
+        ],
+        "radius": 481,
+        "stroke": "#cb9650",
+        "weight": 2.7
+      }
+    },
+    {
+      "add": {
+        "id": "ring1",
+        "kind": "dot",
+        "at": [
+          550,
+          725
+        ],
+        "radius": 488,
+        "stroke": "#cb9650",
+        "weight": 1.1
+      }
+    },
+    {
+      "add": {
+        "id": "home",
+        "kind": "dot",
+        "at": [
+          517.9075970620431,
+          583.3271733469362
+        ],
+        "radius": 7.5,
+        "fill": "#f6edd9",
+        "stroke": "#291c25",
+        "weight": 2.4
+      }
+    },
+    {
+      "add": {
+        "id": "act",
+        "kind": "text",
+        "text": "CHÃ   DAS   CALDEIRAS",
+        "at": [
+          550,
+          74
+        ],
+        "align": "center",
+        "size": 21,
+        "face": "gill",
+        "fill": "#291c25",
+        "track": 6
+      }
+    },
+    {
+      "add": {
+        "id": "heading",
+        "kind": "text",
+        "text": "A Terra",
+        "at": [
+          550,
+          200
+        ],
+        "align": "center",
+        "size": 129,
+        "face": "modern",
+        "fill": "#291c25",
+        "track": 0,
+        "italic": true
+      }
+    },
+    {
+      "add": {
+        "id": "bottom",
+        "kind": "text",
+        "text": "PORTELA     /     ILHA  DO  FOGO",
+        "at": [
+          550,
+          1283
+        ],
+        "align": "center",
+        "size": 21,
+        "face": "gill",
+        "fill": "#291c25",
+        "track": 5
+      }
+    },
+    {
+      "add": {
+        "id": "orn0",
+        "kind": "path",
+        "points": [
+          [
+            212,
+            65
+          ],
+          [
+            318,
+            65
+          ]
+        ],
+        "stroke": "#cb9650",
+        "weight": 1.5
+      }
+    },
+    {
+      "add": {
+        "id": "orn1",
+        "kind": "path",
+        "points": [
+          [
+            782,
+            65
+          ],
+          [
+            888,
+            65
+          ]
+        ],
+        "stroke": "#cb9650",
+        "weight": 1.5
+      }
+    },
+    {
+      "add": {
+        "id": "orn2",
+        "kind": "path",
+        "points": [
+          [
+            167,
+            1276
+          ],
+          [
+            273,
+            1276
+          ]
+        ],
+        "stroke": "#cb9650",
+        "weight": 1.5
+      }
+    },
+    {
+      "add": {
+        "id": "orn3",
+        "kind": "path",
+        "points": [
+          [
+            827,
+            1276
+          ],
+          [
+            933,
+            1276
+          ]
+        ],
+        "stroke": "#cb9650",
+        "weight": 1.5
+      }
+    }
+  ]
+}

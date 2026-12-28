@@ -1,0 +1,217 @@
+{
+  "doc": "mayyun",
+  "base": 0,
+  "page": {
+    "size": [
+      1200,
+      1200
+    ],
+    "paper": "#fcf7e8"
+  },
+  "ops": [
+    {
+      "add": {
+        "id": "terrain",
+        "kind": "graph",
+        "source": "Copernicus_DSM_COG_10_N12_00_E043_00_DEM.tif",
+        "crop": [
+          0.053797559140139006,
+          0.11520464526689783,
+          0.6166826594975062,
+          0.6018684872439813
+        ],
+        "box": [
+          0,
+          0,
+          1200,
+          1200
+        ],
+        "steps": [
+          {
+            "id": "sun",
+            "op": "render",
+            "lift": 6.8,
+            "azimuth": 287,
+            "altitude": 22,
+            "skyModel": "atmosphere"
+          },
+          {
+            "id": "basecoat",
+            "op": "paint",
+            "value": "blur(smooth(0.1,1,z),18)+0.016*noise(591,3)",
+            "ramp": [
+              [
+                -0.025,
+                "#f9f3df"
+              ],
+              [
+                0.025,
+                "#fcf7e8"
+              ],
+              [
+                0.36,
+                "#b6d8d2"
+              ],
+              [
+                0.6,
+                "#6697a6"
+              ]
+            ]
+          },
+          {
+            "id": "rock",
+            "op": "paint",
+            "value": "sun_luma+0.30*height+0.08*noise(430,2)",
+            "ramp": [
+              [
+                0,
+                "#040e25"
+              ],
+              [
+                0.27,
+                "#061d3b"
+              ],
+              [
+                0.44,
+                "#123961"
+              ],
+              [
+                0.61,
+                "#28668a"
+              ],
+              [
+                0.79,
+                "#77adba"
+              ],
+              [
+                1.02,
+                "#fae2ba"
+              ]
+            ],
+            "alpha": "smooth(0.05,0.8,z)"
+          },
+          {
+            "id": "shore",
+            "op": "blend",
+            "base": "basecoat",
+            "over": "rock",
+            "opacity": 1
+          },
+          {
+            "id": "coral",
+            "op": "paint",
+            "value": "sun_luma",
+            "ramp": [
+              [
+                0,
+                "#762019"
+              ],
+              [
+                0.44,
+                "#db3f20"
+              ],
+              [
+                0.74,
+                "#f67e36"
+              ],
+              [
+                1,
+                "#f6bf66"
+              ]
+            ],
+            "alpha": "smooth(0.05,0.8,z)*(1-smooth(.056,.066,sqrt((x-.589)*(x-.589)+(y-.38)*(y-.38))))"
+          },
+          {
+            "id": "tide",
+            "op": "blend",
+            "base": "shore",
+            "over": "coral",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "add": {
+        "id": "arabic",
+        "kind": "text",
+        "at": [
+          366,
+          139
+        ],
+        "text": "Bāb",
+        "face": "times",
+        "size": 102,
+        "track": 1,
+        "fill": "#10375d",
+        "align": "center",
+        "italic": true
+      }
+    },
+    {
+      "add": {
+        "id": "place",
+        "kind": "text",
+        "at": [
+          366,
+          213
+        ],
+        "text": "al-Mandab",
+        "face": "times",
+        "size": 75,
+        "track": 0,
+        "fill": "#10375d",
+        "align": "center",
+        "italic": true
+      }
+    },
+    {
+      "add": {
+        "id": "isle",
+        "kind": "text",
+        "at": [
+          812,
+          540
+        ],
+        "text": "MAYYUN",
+        "face": "gill",
+        "size": 19,
+        "track": 3,
+        "fill": "#c83820",
+        "align": "center"
+      }
+    },
+    {
+      "add": {
+        "id": "sea",
+        "kind": "text",
+        "at": [
+          937,
+          1025
+        ],
+        "text": "G U L F   O F   A D E N",
+        "face": "gill",
+        "size": 17,
+        "track": 2,
+        "fill": "#10375d",
+        "align": "center"
+      }
+    },
+    {
+      "add": {
+        "id": "sea2",
+        "kind": "text",
+        "at": [
+          366,
+          282
+        ],
+        "text": "R E D   S E A",
+        "face": "gill",
+        "size": 17,
+        "track": 2,
+        "fill": "#10375d",
+        "align": "center"
+      }
+    }
+  ]
+}
