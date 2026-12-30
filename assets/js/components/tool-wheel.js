@@ -46,28 +46,27 @@ export const initializeToolWheel = (products) => {
 
   if (!wheel || !pathGroup || !segmentControls || products.length < 2) return;
 
-  let selectors = [];
-  let segmentPaths = [];
-  let selectedIndex = 0;
+  const sectors = [];
+  let selectedIndex = -1;
 
   const selectProduct = (index) => {
-    selectedIndex = (index + products.length) % products.length;
+    const next = (index + products.length) % products.length;
+    if (next === selectedIndex) return;
+    selectedIndex = next;
     const activeProduct = products[selectedIndex];
 
     wheel.setAttribute("data-active", String(selectedIndex));
-    selectors.forEach((selector, selectorIndex) => {
-      const isActive = selectorIndex === selectedIndex;
-      selector.classList.toggle("is-active", isActive);
-      if (selector instanceof HTMLButtonElement) {
-        selector.setAttribute("aria-pressed", String(isActive));
+    sectors.forEach(({ control, path, caption }, sectorIndex) => {
+      const isActive = sectorIndex === selectedIndex;
+      path.classList.toggle("is-active", isActive);
+      caption.classList.toggle("is-active", isActive);
+      if (!control.hasAttribute("href")) {
+        control.setAttribute("aria-pressed", String(isActive));
       } else if (isActive) {
-        selector.setAttribute("aria-current", "true");
+        control.setAttribute("aria-current", "true");
       } else {
-        selector.removeAttribute("aria-current");
+        control.removeAttribute("aria-current");
       }
-    });
-    segmentPaths.forEach((path, pathIndex) => {
-      path.classList.toggle("is-active", pathIndex === selectedIndex);
     });
 
     if (activeName) activeName.textContent = activeProduct.name;
@@ -92,58 +91,53 @@ export const initializeToolWheel = (products) => {
     path.setAttribute("class", "segment-path");
     path.setAttribute("d", ringSegmentPath(startAngle, endAngle));
 
-
-    const control = document.createElement(product.pageUrl ? "a" : "button");
-    control.className = "tool-sector";
+    // One native link per sector. The path alone determines the pointer target.
+    const control = document.createElementNS(path.namespaceURI, product.pageUrl ? "a" : "g");
     control.dataset.tool = String(index);
     control.setAttribute("aria-label", product.name);
-    control.style.left = `${labelPoint.x}%`;
-    control.style.top = `${labelPoint.y}%`;
-    control.innerHTML = iconMarkup[product.icon] ?? `<span class="tool-monogram" aria-hidden="true"></span>`;
+    const caption = document.createElement("div");
+    caption.className = "tool-sector";
+    caption.id = `tool-caption-${index}`;
+    caption.style.left = `${labelPoint.x}%`;
+    caption.style.top = `${labelPoint.y}%`;
+    caption.innerHTML = iconMarkup[product.icon] ?? `<span class="tool-monogram" aria-hidden="true"></span>`;
 
-    if (control instanceof HTMLAnchorElement) {
-      control.href = product.pageUrl;
-      control.dataset.productLink = "";
+    if (product.pageUrl) {
+      control.setAttribute("href", product.pageUrl);
+      control.dataset.productLink = caption.id;
       if (product.external) {
-        control.target = "_blank";
-        control.rel = "noreferrer";
+        control.setAttribute("target", "_blank");
+        control.setAttribute("rel", "noreferrer");
       }
     } else {
-      control.type = "button";
-      control.setAttribute("aria-pressed", "false");
+      control.setAttribute("role", "button");
+      control.setAttribute("tabindex", "0");
     }
-
-    path.addEventListener("pointerenter", () => selectProduct(index));
-    if (control instanceof HTMLAnchorElement) {
-      const link = document.createElementNS(path.namespaceURI, "a");
-      link.setAttribute("href", control.href);
-      link.setAttribute("tabindex", "-1");
-      link.addEventListener("click", event => {
-        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        control.click();
-      });
-      link.append(path);
-      pathGroup.append(link);
-    } else {
-      path.addEventListener("click", () => control.click());
-      pathGroup.append(path);
-    }
+    control.append(path);
+    pathGroup.append(control);
 
     const label = document.createElement("span");
     label.textContent = product.name;
-    control.append(label);
+    caption.append(label);
     const kind = document.createElement("small");
     const translate = () => kind.textContent = document.documentElement.lang === "en" ? ["GIS & CAD", "Terrain rendering"][index] : ["空间数据浏览", "地形渲染"][index];
     document.addEventListener("dvspatial:languagechange",translate);
-    translate();control.append(kind);
+    translate();
+    caption.append(kind);
     control.addEventListener("pointerenter", () => selectProduct(index));
     control.addEventListener("focus", () => selectProduct(index));
-    segmentControls.append(control);
+    control.addEventListener("keydown", event => {
+      if (!product.pageUrl && (event.key === "Enter" || event.key === " ")) event.preventDefault();
+      selectProduct(index);
+    });
+    segmentControls.append(caption);
+    sectors.push({ control, path, caption });
   });
 
-  selectors = [...segmentControls.querySelectorAll("[data-tool]")];
-  segmentPaths = [...pathGroup.querySelectorAll(".segment-path")];
+  wheel.addEventListener("pointerleave", () => {
+    const focused = pathGroup.querySelector("[data-tool]:focus-visible");
+    if (focused) selectProduct(Number(focused.dataset.tool));
+  });
 
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;

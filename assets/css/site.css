@@ -2,6 +2,6 @@
 @import url("./base.css?v=20260729-2");
 @import url("./components/site-header.css?v=20260730-1");
 @import url("./pages/home.css?v=20261231-1");
-@import url("./components/tool-wheel.css?v=20261231-1");
+@import url("./components/tool-wheel.css?v=20261231-2");
 
 .product-overview-link { display:inline-block; margin-top:24px; color:var(--blue); }

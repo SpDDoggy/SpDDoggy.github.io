@@ -43,7 +43,24 @@
   backdrop-filter: blur(4px);
 }
 
+.segment-layer [data-tool]:focus {
+  outline: none;
+}
+
+#tool-wheel [data-tool]:focus-visible .segment-path.is-active {
+  stroke: var(--brand);
+  stroke-width: 3px;
+}
+
+@media (forced-colors: active) {
+  #tool-wheel [data-tool]:focus-visible .segment-path.is-active {
+    stroke: Highlight;
+  }
+}
+
 .segment-path {
+  pointer-events: fill;
+  cursor: pointer;
   fill: rgb(248 251 255 / 28%);
   stroke: #9cb4d5;
   stroke-width: .28;
@@ -68,7 +85,6 @@
 }
 
 .tool-sector {
-  pointer-events: auto;
   position: absolute;
   z-index: 4;
   display: grid;
@@ -83,6 +99,7 @@
   font-size: clamp(10px, 1vw, 13px);
   text-decoration: none;
   transform: translate(-50%, -50%);
+  transform-origin: 0 0;
   transition:
     color 180ms ease,
     filter 180ms ease,
@@ -90,12 +107,8 @@
     translate 180ms ease;
 }
 
-.tool-sector:hover,
-.tool-sector:focus-visible {
-  color: var(--blue);
-  filter: drop-shadow(0 8px 12px rgb(23 104 242 / 18%));
-  scale: 1.08;
-  translate: 0 -2px;
+.segment-layer:has([data-tool]:is(:hover, :focus-visible)) + .segment-controls .tool-sector.is-active {
+  scale: 1.025;
 }
 
 .tool-sector.is-active {
@@ -231,8 +244,6 @@ html[data-theme="dark"] .tool-sector {
   color: #b9c8dc;
 }
 
-html[data-theme="dark"] .tool-sector:hover,
-html[data-theme="dark"] .tool-sector:focus-visible,
 html[data-theme="dark"] .tool-sector.is-active {
   color: #79aaff;
 }
