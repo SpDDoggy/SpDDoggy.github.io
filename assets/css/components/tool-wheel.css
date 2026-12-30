@@ -156,12 +156,6 @@
   backdrop-filter: blur(8px);
 }
 
-body.is-product-leaving .tool-sector.is-active {
-  color: var(--blue);
-  filter: drop-shadow(0 10px 18px rgb(23 104 242 / 28%));
-  scale: 1.1;
-}
-
 .wheel-center h2 {
   margin: 0;
   font: 700 clamp(13px, 1.55vw, 20px)/1.2 Consolas, "Cascadia Mono", monospace;

@@ -1,0 +1,147 @@
+/* Keep a small first frame under the image until the full file paints. */
+[data-page="gdb-overview"] .hero figure img {
+  background: var(--paper) url("../../images/products/zh-CN-table-preview.webp") center / cover;
+}
+[data-page="gdb-overview"]:lang(en) .hero figure img {
+  background-image: url("../../images/products/en-table-preview.webp");
+}
+[data-page="dem-overview"] .hero figure img {
+  background: var(--paper) url("../../images/products/demstudio-hero-030-preview.webp") center / cover;
+}
+
+/* Opt in only on the compass and the two product overviews. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  header .brand { view-transition-name: brand; }
+  [data-language-toggle] { view-transition-name: language; }
+  [data-theme-toggle] { view-transition-name: theme; }
+  .product-site-header { view-transition-name: product-nav; }
+  .hero-copy { view-transition-name: home-copy; }
+  .tool-navigator { view-transition-name: compass; }
+  .hero .title { view-transition-name: product-title; }
+  .hero figure { view-transition-name: product-frame; }
+  .notes { view-transition-name: product-notes; }
+
+  /* The empty frame supplies the selected sector's geometry, without stretching its text. */
+  .tool-sector.is-departing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    view-transition-name: product-frame;
+  }
+
+  ::view-transition-group(brand),
+  ::view-transition-group(language),
+  ::view-transition-group(theme) { z-index: 4; }
+  /* Move a single, crisp copy of each shared control. */
+  ::view-transition-old(brand),
+  ::view-transition-old(language),
+  ::view-transition-old(theme) { display: none; }
+  ::view-transition-new(brand),
+  ::view-transition-new(language),
+  ::view-transition-new(theme) { animation: none; height: 100%; object-fit: contain; }
+  ::view-transition-group(product-nav) { z-index: 3; }
+  ::view-transition-group(compass) { z-index: 1; }
+  ::view-transition-group(product-frame) { z-index: 2; }
+
+  /* Track the selected half of the dial as the map moves towards the preview. */
+  :root[data-page="gdb-overview"] {
+    --pivot: 24%;
+    --focus: 74% 35%;
+    --pan: -20vw 25vh;
+  }
+  :root[data-page="dem-overview"] {
+    --pivot: 76%;
+    --focus: 74% 68%;
+    --pan: -20vw 5vh;
+  }
+
+  @media (max-width: 680px) {
+    :root[data-page="gdb-overview"] { --focus: 50% 57%; --pan: 0 -4vh; }
+    :root[data-page="dem-overview"] { --focus: 50% 78%; --pan: 0 -22vh; }
+  }
+
+  :root[data-page$="-overview"] {
+    --flight-time: 660ms;
+    --flight-ease: cubic-bezier(.42, .04, .21, 1);
+  }
+  :root[data-page$="-overview"]::view-transition-old(root) {
+    transform-origin: var(--focus);
+    animation: approach-map var(--flight-time) var(--flight-ease) both;
+  }
+  :root[data-page$="-overview"][data-theme="light"]::view-transition-old(root) {
+    /* Lift the contour ink without washing out the paper. */
+    filter: brightness(.75) contrast(2);
+  }
+  :root[data-page$="-overview"]::view-transition-new(root) {
+    animation: appear 290ms 245ms ease both;
+  }
+  ::view-transition-new(product-nav) {
+    animation: appear 270ms 170ms ease both;
+  }
+  ::view-transition-old(home-copy) {
+    animation: leave-copy 165ms ease-in both;
+  }
+  ::view-transition-old(compass) {
+    transform-origin: 50% var(--pivot);
+    animation: pass-compass 235ms cubic-bezier(.4, 0, .65, .55) both;
+  }
+  :root[data-page$="-overview"]::view-transition-group(product-frame) {
+    animation-duration: var(--flight-time);
+    animation-timing-function: var(--flight-ease);
+  }
+  ::view-transition-new(product-frame) {
+    width: 100%;
+    height: 100%;
+    animation: enter-frame 440ms 155ms cubic-bezier(.25, .5, .21, 1) both;
+  }
+  ::view-transition-new(product-title) {
+    animation: settle-title 325ms 270ms cubic-bezier(.22, .72, .23, 1) both;
+  }
+  ::view-transition-new(product-notes) {
+    animation: appear 205ms 440ms ease both;
+  }
+
+  /* Return from an overview with a shorter pullback. */
+  :root[data-page="home"]::view-transition-new(root),
+  ::view-transition-new(home-copy),
+  ::view-transition-new(compass) {
+    animation: pull-back 360ms cubic-bezier(.2, .7, .2, 1) both;
+  }
+  :root[data-page="home"]::view-transition-old(root),
+  ::view-transition-old(product-title),
+  ::view-transition-old(product-nav),
+  ::view-transition-old(product-notes),
+  :root[data-page="home"]::view-transition-old(product-frame) {
+    animation: appear 175ms ease reverse both;
+  }
+
+  @keyframes leave-copy {
+    to { opacity: 0; transform: scale(1.07); }
+  }
+  @keyframes pass-compass {
+    64% { opacity: .22; }
+    to { transform: scale(1.92); opacity: 0; }
+  }
+  @keyframes approach-map {
+    to { translate: var(--pan); transform: scale(2.65); }
+  }
+  @keyframes appear {
+    from { opacity: 0; }
+  }
+  @keyframes enter-frame {
+    from { opacity: 0; transform: perspective(1000px) rotateX(20deg); clip-path: inset(28% 22% round 8px); }
+    65% { opacity: 1; }
+    to { transform: perspective(1000px) rotateX(0); clip-path: inset(-12%); }
+  }
+  @keyframes settle-title {
+    from { opacity: 0; transform: translateY(-8px) scale(.94); }
+  }
+  @keyframes pull-back {
+    from { opacity: 0; transform: scale(1.19); }
+  }
+}
