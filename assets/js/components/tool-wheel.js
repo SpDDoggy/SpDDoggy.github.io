@@ -1,17 +1,3 @@
-const iconMarkup = {
-  database: `
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <ellipse cx="16" cy="7" rx="9" ry="4"></ellipse>
-      <path d="M7 7v7c0 2.2 4 4 9 4s9-1.8 9-4V7"></path>
-      <path d="M7 14v7c0 2.2 4 4 9 4s9-1.8 9-4v-7"></path>
-    </svg>`,
-  terrain: `
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M4 25 12 9l4.2 7.2L20 12l8 13H4Z"></path>
-      <path d="m8.5 20 3.5-4 2.4 2.4"></path>
-    </svg>`
-};
-
 const pointOnCircle = (radius, angle) => {
   const radians = (angle - 90) * Math.PI / 180;
   return {
@@ -74,7 +60,7 @@ export const initializeToolWheel = (products) => {
 
   const segmentAngle = 360 / products.length;
   const gapAngle = Math.min(1.8, 7 / products.length);
-  const labelRadius = products.length === 2 ? 29 : products.length <= 5 ? 36 : 37;
+  const labelRadius = products.length === 2 ? 29.4 : products.length <= 5 ? 36 : 37;
   const labelWidth = products.length === 2 ? 44 : products.length <= 4 ? 31 : products.length <= 5 ? 26 : products.length <= 6 ? 23 : 19;
 
   wheel.style.setProperty("--segment-count", String(products.length));
@@ -88,6 +74,7 @@ export const initializeToolWheel = (products) => {
     const labelPoint = pointOnCircle(labelRadius, centerAngle);
 
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.id = `dial-${product.id}`;
     path.setAttribute("class", "segment-path");
     path.setAttribute("d", ringSegmentPath(startAngle, endAngle));
 
@@ -100,7 +87,7 @@ export const initializeToolWheel = (products) => {
     caption.id = `tool-caption-${index}`;
     caption.style.left = `${labelPoint.x}%`;
     caption.style.top = `${labelPoint.y}%`;
-    caption.innerHTML = iconMarkup[product.icon] ?? `<span class="tool-monogram" aria-hidden="true"></span>`;
+    caption.dataset.product = product.id;
 
     if (product.pageUrl) {
       control.setAttribute("href", product.pageUrl);
@@ -120,8 +107,12 @@ export const initializeToolWheel = (products) => {
     label.textContent = product.name;
     caption.append(label);
     const kind = document.createElement("small");
-    const translate = () => kind.textContent = document.documentElement.lang === "en" ? ["GIS & CAD", "Terrain rendering"][index] : ["空间数据浏览", "地形渲染"][index];
-    document.addEventListener("dvspatial:languagechange",translate);
+    kind.id = `${caption.id}-description`;
+    control.setAttribute("aria-describedby", kind.id);
+    const translate = () => {
+      kind.textContent = product.description[document.documentElement.lang === "en" ? "en" : "zh"];
+    };
+    document.addEventListener("dvspatial:languagechange", translate);
     translate();
     caption.append(kind);
     control.addEventListener("pointerenter", () => selectProduct(index));

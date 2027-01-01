@@ -1,0 +1,143 @@
+/* The two maps use the exact SVG paths that receive pointer events. */
+.wheel { container: dial / inline-size; }
+.wheel::before, .wheel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image:
+    radial-gradient(closest-side, transparent 35%, #0003 38%, #000 60%),
+    linear-gradient(90deg, #000 19%, transparent 36% 64%, #000 81%);
+  mask-composite: intersect;
+  opacity: .86;
+  transition: opacity .25s ease;
+}
+.wheel::before {
+  background: url("../images/spatial/shanghai-light-unlabeled-2560x1440.jpg") 78% 29% / 231% auto no-repeat;
+  clip-path: url("#streets-clip");
+  filter: url("#map-ink");
+}
+.wheel::after {
+  background: url("../../products/dem-studio/gallery/prints/stone-grain.webp") 59% 51% / 112.5% auto no-repeat;
+  clip-path: url("#terrain-clip");
+  filter: url("#map-hills");
+}
+.wheel[data-active="0"]::after, .wheel[data-active="1"]::before { opacity: .7; }
+.wheel .segment-layer { z-index: 1; }
+.wheel .segment-controls { z-index: 2; }
+html[data-theme="light"] body .wheel .segment-path:not(.is-active) { fill: #e5f1ff38; }
+html[data-theme="light"] body .wheel .segment-path.is-active { fill: #9ecaff4d; stroke: #538bdf; }
+html[data-theme="dark"] .wheel::before { filter: url("#map-ink-dark"); }
+html[data-theme="dark"] .wheel::after { filter: url("#map-hills-dark"); }
+html[data-theme="dark"] .wheel::before, html[data-theme="dark"] .wheel::after { mix-blend-mode: screen; }
+html[data-theme="dark"] body .wheel .segment-path:not(.is-active) { fill: #11233940; }
+html[data-theme="dark"] body .wheel .segment-path.is-active { fill: #1853a058; }
+@media (forced-colors: active) {
+  .wheel::before, .wheel::after { display: none; }
+}
+
+/* The subtitle links to GitHub. The dial keeps a single target per product. */
+body .hero-copy .hero-intro {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 13px);
+  letter-spacing: 0;
+}
+.hero-intro .repo-mark { width: 1.3em; fill: currentColor; }
+.hero-intro a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  white-space: nowrap;
+}
+.hero-intro a::after { content: "↗"; font-size: .88em; }
+.hero-intro a:is(:hover, :focus-visible) { color: var(--brand); }
+
+body .wheel .tool-sector {
+  width: max-content;
+  gap: 1.6cqw;
+  font: 650 clamp(15px, 4.4cqw, 24px)/1.1 var(--read);
+  letter-spacing: -.015em;
+}
+body .wheel .tool-sector small {
+  display: block;
+  font-size: clamp(11px, 3cqw, 16px);
+  line-height: 1.25;
+  letter-spacing: .01em;
+}
+.wheel-stats, .wheel-stats > span {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+}
+.wheel-stats {
+  color: #526a8c;
+  font: 500 clamp(11px, 2.8cqw, 15px)/1.2 var(--read);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  gap: 3cqw;
+}
+body .wheel .wheel-stats svg {
+  width: max(13px, 3.1cqw);
+  height: max(13px, 3.1cqw);
+  stroke-width: 1.65;
+  margin: 0;
+}
+.stat-unit {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+body .tool-sector.is-active :is(.wheel-stats, small) { color: #2c5390; }
+html[data-theme="dark"] body .tool-sector :is(.wheel-stats, small) { color: #c1d7f8; }
+
+html[data-page="home"], html[data-page="home"] body { height: auto; overflow: visible; }
+body .landing { height: auto; min-height: 100svh; background: var(--paper); }
+body .hero-layout { height: auto; padding-block: 3.5vh 8vh; }
+body .hero-copy { transform: none; }
+body .landing .tool-navigator { --wheel-size: min(41vw, 66svh, 100svh - 190px, 530px); }
+@container dial (max-width: 390px) {
+  body .wheel .tool-sector { font-size: 16px; gap: 1.05cqw; }
+  body .wheel .tool-sector small { font-size: 12px; letter-spacing: 0; }
+  .wheel-stats { font-size: 12px; }
+}
+@container dial (max-width: 300px) {
+  body .wheel .tool-sector { font-size: 14px; }
+  body .wheel .tool-sector small, .wheel-stats { font-size: 11px; }
+}
+@container dial (max-width: 255px) {
+  body .wheel .tool-sector { font-size: 13px; gap: 1px; }
+  body .wheel .tool-sector small { font-size: 10px; }
+}
+@media (min-width: 681px) and (max-width: 1049px) {
+  body .landing .tool-navigator { --wheel-size: min(39vw, 64svh); }
+}
+@media (min-width: 681px) and (max-height: 530px) {
+  :root[data-page="home"] { --header-height: 48px; }
+  body .hero-layout { padding-block: 5px; }
+  body .landing .tool-navigator { --wheel-size: min(39vw, 68svh); }
+  html[data-page="home"] body .hero-copy h1 { font-size: min(33px, 4vw) !important; }
+}
+@media (max-width: 680px) {
+  body .hero-layout { padding-block: 12px; gap: 4vh; }
+  body .landing .tool-navigator { --wheel-size: min(82vw, 46svh, 380px); }
+  body .landing .compass-east { right: 2px; }
+  body .landing .compass-west { left: 2px; }
+}
+@media (max-width: 680px) and (max-height: 740px) {
+  :root[data-page="home"] { --header-height: 50px; }
+  body .hero-layout { padding-block: 5px; gap: 12px; }
+  body .landing .tool-navigator { --wheel-size: min(82vw, max(224px, 44svh)); }
+  html[data-page="home"] body .hero-copy h1 { font-size: 29px !important; }
+}
+@media (min-width: 520px) and (max-width: 680px) and (max-height: 650px) {
+  :root[data-page="home"] { --header-height: 46px; }
+  body .hero-layout { grid-template-columns: .95fr 1.05fr; padding-block: 4px; gap: 2vw; }
+  body .hero-copy .hero-intro { font-size: 12px; gap: 6px; }
+  html[data-page="home"]:lang(en) body .hero-copy h1 { font-size: 4vw !important; }
+  body .landing .tool-navigator { --wheel-size: min(39vw, max(210px, 100svh - 100px)); }
+  body .wheel { top: 21px; }
+}
